@@ -4,7 +4,7 @@ Work sample by Narissara Khomkhai for the Chief of Advancement role at the Harva
 
 Open `index.html`. One self-contained page, no build step.
 
-- **Dean’s view**: a 5,000-run forecast simulation, model insights, five questions, decisions with options, a gap-closing what-if and early signals
+- **Dean’s view**: a 5,000-run forecast simulation, model insights, five questions, decisions with options, a gap-closing what-if with ten levers (conventional, alumni and volunteers, behavioral science, individual and digital giving, catalytic capital), where fundraising is heading 2027 to 2030 with cited evidence, a human-at-the-helm AI policy and early signals
 - **This role view**: the School priorities funding plan and roadmap, all 24 responsibilities in the posting’s order, each with SMARTER, VERITAS and SWOT, plus model cards, the first 90 days, decision rights, risks and ten standard procedures
 - **Partners’ view**: a geo-map (published international enrollment by country, modeled alumni, donors and prospects by country and state, Dean travel and partners) and eight donor case files, each with an overview, an open team chat log, a restricted Sensitive tab, a VERITAS brief and communications, plus portfolio analytics
 - **Team view**: Team update across all cases, the Team helper, workload and cover, access and audit
