@@ -532,6 +532,17 @@ nav.views .subnav .wrap{flex-wrap:wrap!important;overflow:visible!important;gap:
 .rfb{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.8rem;font-weight:700;border:1px solid}.rfb-ok{color:#1f6b45;border-color:#9fd1b5;background:#eef8f2}.rfb-watch{color:#8a5a00;border-color:#e6c27a;background:#fff8e6}.rfb-act{color:#8a2a3a;border-color:#e3a6b1;background:#fdf0f2}.rfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}.rfcard .wfkv{grid-template-columns:150px 1fr;font-size:.88rem}.rfst{margin:0 0 4px}
 .five{margin:12px 0 6px}.five ol{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.five button{width:100%;height:100%;text-align:left;border:1px solid var(--line);border-radius:8px;background:#fff;padding:6px 9px;font:inherit;cursor:pointer}.five button:hover,.five button:focus{border-color:var(--navy);background:var(--wash2)}.five .fivem{display:block;color:var(--crim);font-size:.78rem;font-weight:700}.five b{display:block;font-size:.9rem}.five small{display:block;color:var(--mute);font-size:.78rem}
 @media (max-width:900px){.lc{grid-template-columns:repeat(2,minmax(0,1fr))}.dagrid{grid-template-columns:minmax(0,1fr)}.daarrow{transform:rotate(90deg);height:22px}.five ol{grid-template-columns:repeat(2,minmax(0,1fr))}.wfkv,.rfcard .wfkv{grid-template-columns:1fr}.wfkv dt{font-weight:700;color:var(--ink)}}
+#acr{position:fixed;z-index:120;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px rgba(20,30,50,.22);padding:14px 16px 12px;max-height:calc(100vh - 24px);overflow:auto;opacity:0;transition:opacity .16s ease}#acr.show{opacity:1}#acr.sheet{left:8px!important;right:8px;bottom:8px;top:auto!important;width:auto!important;max-height:78vh}
+.acrc{position:absolute;top:6px;right:8px;border:0;background:none;font-size:1.4rem;line-height:1;color:var(--mute);cursor:pointer;padding:4px 8px}
+.acr-h{display:flex;align-items:baseline;gap:10px;margin:0 28px 8px 0}.acr-h b{font-size:1.35rem;letter-spacing:.08em}.acr-h span{color:var(--mute);font-size:.92rem}.acr-h.acr-crim b{color:var(--crim)}.acr-h.acr-navy b{color:var(--navy)}
+.acrl{list-style:none;margin:0;padding:0}.acrl li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:6px 6px;border-top:1px solid #eef1f6;border-radius:6px}.acrl li:first-child{border-top:0}.acrl li.on{background:#fff6e0;box-shadow:inset 3px 0 0 #e0a63a}
+.acrL{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;color:#fff;font-weight:700;font-size:1.05rem}.acrL.acr-crim{background:var(--crim)}.acrL.acr-navy{background:var(--navy)}
+.acrl b{display:block;font-size:.95rem}.acrl .acrq{display:block;font-size:.9rem}.acrl small{display:block;color:var(--mute);font-size:.8rem}
+.acrn{font-size:.86rem;margin:8px 0 0}.acrx{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:.84rem;color:var(--mute)}
+.acrinfo{border:0;background:none;color:var(--crim);font:inherit;font-size:.8rem;font-weight:600;text-decoration:underline;cursor:pointer;padding:0 4px;margin-left:auto}.k3bar .acrinfo{margin-left:auto}
+.ver7 .vt7{display:flex;align-items:center;gap:6px}button.vl,button.sml{border:0;cursor:pointer;font:inherit;font-weight:700;padding:0}button.vl:hover,button.vl:focus,button.sml:hover,button.sml:focus{outline:2px solid #e0a63a;outline-offset:1px}
+.letter .acrb{display:block;border:0;background:none;padding:0;font:inherit;font-size:1.5rem;font-weight:700;color:var(--crim);line-height:1;cursor:pointer;text-decoration:underline dotted 1px;text-underline-offset:3px}
+button.acrtag{cursor:pointer;font-family:inherit;border:0}button.acrtag:hover,button.acrtag:focus{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -1400,7 +1411,7 @@ function openPop(title,html){$('#mt').innerHTML=title;$('#mb').innerHTML=html;$(
 function closePop(){$('#mask').classList.remove('on')}
 function sopHtml(s){return `<div class="sop"><dl><dt>Owner</dt><dd>${esc(s.o)}</dd><dt>Trigger</dt><dd>${esc(s.tr)}</dd><dt>Steps</dt><dd><ol class="steps">${s.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></dd><dt>Standard time</dt><dd><b>${esc(s.tm)}</b></dd><dt>Check</dt><dd>${esc(s.ck)}</dd><dt>Escalation</dt><dd>${esc(s.esc)}</dd></dl></div>`}
 function openSop(id){const s=SOPS.find(x=>x.id==id);openPop('Standard procedure · '+esc(s.k),sopHtml(s))}
-function smarterHtml(a){return `<div class="letters">${SMARTER[a].map((l,i)=>`<div class="letter"><b>${'SMARTER'[i]}</b><i>${l[0]}</i><p>${esc(l[1])}</p></div>`).join('')}</div>`}
+function smarterHtml(a){return `<p class="sub" style="margin-top:0"><button type="button" class="acrinfo" data-acr="smarter">What the letters mean</button></p><div class="letters">${SMARTER[a].map((l,i)=>`<div class="letter"><button type="button" class="acrb" data-acr="smarter:${i}" aria-label="${'SMARTER'[i]}: ${l[0]}, what it means">${'SMARTER'[i]}</button><i>${l[0]}</i><p>${esc(l[1])}</p></div>`).join('')}</div>`}
 function swotHtml(a){const w=SWOT[a],li=x=>`<ul class="clean">${x.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`;return `<div class="swot"><div class="s1"><h4>Strengths</h4>${li(w.s)}</div><div class="s2"><h4>Gaps to close</h4>${li(w.g)}</div><div class="s3"><h4>Opportunities</h4>${li(w.o)}</div><div class="s4"><h4>Threats</h4>${li(w.t)}</div></div><p class="note">About the office, from published information and the posting. To confirm in the first 30 days.</p>`}
 function verHtml(){return `<div class="ver">${VERITAS.map(v=>`<div class="L">${v[0]}</div><div><h4>${v[1]}</h4><p>${esc(v[2])}</p></div>`).join('')}</div><p class="note">VERITAS is my working frame for briefings and donor reports, not a University policy.</p>`}
 const POP={
@@ -1478,7 +1489,7 @@ function wire(r){$$('[data-go]',r).forEach(b=>b.onclick=e=>{e.preventDefault();c
  $$('[data-case]',r).forEach(b=>b.onclick=()=>openCase(b.dataset.case,b.dataset.tab));
  $$('[data-lev]',r).forEach(b=>b.onclick=()=>show('dean','d-gap',()=>{const x=document.getElementById('lev-'+b.dataset.lev);if(x){x.style.background='var(--goldw)';x.style.borderRadius='6px';setTimeout(()=>x.style.background='',2500)}}));
  $$('[data-wm]',r).forEach(g=>{const f=()=>openMonth(+g.dataset.wm);g.onclick=f;g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f()}}})}
-function doPop(k){const p=k.split(':');if(typeof XPOP!='undefined'&&XPOP[p[0]]){const x=XPOP[p[0]](p[1]);openPop(x.t,x.h)}else if(p[0]=='smarter')openPop('SMARTER · '+esc(AREAS.find(a=>a.id==p[1]).h),smarterHtml(p[1]));else if(p[0]=='swot')openPop('SWOT · '+esc(AREAS.find(a=>a.id==p[1]).h),swotHtml(p[1]));else if(p[0]=='q')openPop(esc(QUEST[p[1]].q),QUEST[p[1]].more);else if(p[0]=='dec')openDec(+p[1]);else if(p[0]=='rep')openReport(p[1]);else if(p[0]=='comm')openComm(p[1]);else if(p[0]=='idea')openIdea(+p[1]);else if(p[0]=='sig')openSig(+p[1]);else if(p[0]=='ins')openIns(+p[1]);else if(p[0]=='brief'){const b=BRIEFS.find(x=>x.id==p[1]);openPop('Meeting brief · '+esc(b.k),briefHtml(b))}else go(p[0])}
+function doPop(k){const p=k.split(':');if(typeof XPOP!='undefined'&&XPOP[p[0]]){const x=XPOP[p[0]](p[1]);openPop(x.t,x.h)}else if(p[0]=='smarter'&&p[1])openPop('SMARTER · '+esc(AREAS.find(a=>a.id==p[1]).h),smarterHtml(p[1]));else if(p[0]=='swot'&&p[1])openPop('SWOT · '+esc(AREAS.find(a=>a.id==p[1]).h),swotHtml(p[1]));else if(p[0]=='q')openPop(esc(QUEST[p[1]].q),QUEST[p[1]].more);else if(p[0]=='dec')openDec(+p[1]);else if(p[0]=='rep')openReport(p[1]);else if(p[0]=='comm')openComm(p[1]);else if(p[0]=='idea')openIdea(+p[1]);else if(p[0]=='sig')openSig(+p[1]);else if(p[0]=='ins')openIns(+p[1]);else if(p[0]=='brief'){const b=BRIEFS.find(x=>x.id==p[1]);openPop('Meeting brief · '+esc(b.k),briefHtml(b))}else go(p[0])}
 function openIns(i){const x=INSIGHTS()[i];openPop(esc(x.h),`<p><span class="aiflag">✦ ${esc(x.src)}</span> Confidence: <b>${x.c}</b></p><p>${esc(x.p)}</p><p><b>Suggested action:</b> ${esc(x.a)}</p>${x.go?`<div class="bigchart">${CH[x.go].draw()}</div>`:''}${x.case?`<p><button class="btn" type="button" data-case="${x.case}">Open the case file</button></p>`:''}<p class="note">The models rank and flag. A person reviews every suggestion and decides.</p>`)}
 
 const RENDER={};
@@ -1957,7 +1968,7 @@ const VER={
  'b-central':{V:'One Harvard approach to shared prospects.',E:'Monthly with University development.',R:'38 shared prospects; 6 joint-credit gifts.',I:'Some of the largest asks are shared.',T:'Assignments checked in the University system.',A:'Agree leads for three prospects.',S:'Joint stewardship plans.'},
  'b-ed':{V:'A team that can deliver the plan.',E:'Weekly one-to-one.',R:'Pipeline moving; one open role.',I:'Staffing and budget moves.',T:'Workload from portfolio data.',A:'Reassign three prospects.',S:'Cover plans for every absence.'}};
 
-function verHtml(v,title){if(!v)return '';return `<div class="ver7" role="group" aria-label="VERITAS check"><div class="vt7">${esc(title||'VERITAS check')}</div>${VERITAS.map(r=>`<div class="vr"><b class="vl">${r[0]}</b><div><span class="vn">${r[1]}</span> ${esc(v[r[0]]||'')}</div></div>`).join('')}</div>`}
+function verHtml(v,title){if(!v)return '';return `<div class="ver7" role="group" aria-label="VERITAS check"><div class="vt7">${esc(title||'VERITAS check')} <button type="button" class="acrinfo" data-acr="veritas">What the letters mean</button></div>${VERITAS.map((r,i)=>`<div class="vr"><button type="button" class="vl" data-acr="veritas:${i}" aria-label="${r[0]}: ${r[1]}, what it means">${r[0]}</button><div><span class="vn">${r[1]}</span> ${esc(v[r[0]]||'')}</div></div>`).join('')}</div>`}
 function anHtml(an){if(!an||!an.length)return '';return `<div class="anbox"><div class="anh">Analysis</div>${an.map(a=>`<div class="anr"><span class="anm">${esc(a[0])}</span><p>${esc(a[1])}</p><p class="anw"><b>What it means:</b> ${esc(a[2])}</p></div>`).join('')}</div>`}
 function repHtml(id){const r=REPORTS.find(x=>x.id==id),b=r.body,has=s=>!r.drop.includes(s);let h=`<div class="rep"><div class="rh"><div><b>Report</b><br>${esc(r.k)}</div><div><b>Audience</b><br>${esc(r.aud)}</div><div><b>Cadence</b><br>${esc(r.cad)}${r.when?'<br><small>'+esc(r.when)+'</small>':''}</div><div><b>As of</b><br>${D.asOf}</div></div>`;
  const X=RX[r.id]||{};const tabs=(X.tables||[]).map(t=>t[0].startsWith('Regions')?[t[0],t[1],GEO.regions().map(g=>[g.k,g.al.toLocaleString(),pct(g.part),g.pro,g.trip||'—'])]:t);
@@ -2091,11 +2102,11 @@ const SMN=['Specific','Measurable','Achievable','Relevant','Time-bound','Evaluat
 const SOPRX=[[/proposal|letters of inquiry|deadline|concept note|grant/i,'sop-proposal'],[/board/i,'sop-board'],[/tie-out|reconcil|close|ledger/i,'sop-tieout'],[/impact|thank|endowed|stewardship|report to|interim|recognition/i,'sop-release'],[/shared|university|joint|clearance/i,'sop-clear'],[/budget|roi/i,'sop-roi'],[/corporate|due diligence|brightline|research independence/i,'sop-diligence'],[/pipeline|stale|portfolio/i,'sop-hygiene'],[/ai visibility|reputation/i,'sop-aicheck'],[/brief|cabinet|dean/i,'sop-brief']];
 const LSOP={fdn:'sop-proposal',stew:'sop-release',univ:'sop-clear',gov:'sop-roi',events:'sop-brief',hgse:'sop-brief'};
 function sopFor(t,l){const r=SOPRX.find(x=>x[0].test(t));return r?r[1]:(LSOP[l]||'sop-brief')}
-function smStrip(sm){return `<div class="sm7">${SMN.map((n,i)=>`<div class="smr"><b class="sml">${'SMARTER'[i]}</b><div><span class="smn">${n}</span> ${esc(sm[i]||'')}</div></div>`).join('')}</div>`}
+function smStrip(sm){return `<div class="sm7">${SMN.map((n,i)=>`<div class="smr"><button type="button" class="sml" data-acr="smarter:${i}" aria-label="${'SMARTER'[i]}: ${n}, what it means">${'SMARTER'[i]}</button><div><span class="smn">${n}</span> ${esc(sm[i]||'')}</div></div>`).join('')}</div>`}
 function swStrip(w){const li=x=>`<ul class="clean">${x.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`;return `<div class="swot sw-s"><div class="s1"><h4>Strengths</h4>${li(w.s)}</div><div class="s2"><h4>Gaps to close</h4>${li(w.g)}</div><div class="s3"><h4>Opportunities</h4>${li(w.o)}</div><div class="s4"><h4>Threats</h4>${li(w.t)}</div></div>`}
 let K3N=0;
 function keysHtml(o){const id='k3'+(K3N++),tabs=[['sm','SMARTER',o.sm?smStrip(o.sm):''],['ver','VERITAS',o.ver?verHtml(o.ver,o.verT||'VERITAS check'):''],['sw','SWOT',o.sw?swStrip(o.sw):''],['sop','Procedure',o.sop?`<div class="sopk"><b>${esc(SOPS.find(s=>s.id==o.sop).k)}</b>${sopHtml(SOPS.find(s=>s.id==o.sop))}</div>`:'']].filter(t=>t[2]);
- return `<div class="k3" id="${id}"><div class="k3bar" role="tablist" aria-label="Three keys"><span class="k3t">Three keys</span>${tabs.map((t,i)=>`<button type="button" role="tab" data-k3="${t[0]}" aria-selected="${i==0}">${t[1]}</button>`).join('')}</div>${tabs.map((t,i)=>`<div class="k3p" data-k3p="${t[0]}"${i?' hidden':''}>${t[2]}</div>`).join('')}</div>`}
+ return `<div class="k3" id="${id}"><div class="k3bar" role="tablist" aria-label="Three keys"><span class="k3t">Three keys</span>${tabs.map((t,i)=>`<button type="button" role="tab" data-k3="${t[0]}" aria-selected="${i==0}">${t[1]}</button>`).join('')}<button type="button" class="acrinfo" data-acr="keys">What the letters mean</button></div>${tabs.map((t,i)=>`<div class="k3p" data-k3p="${t[0]}"${i?' hidden':''}>${t[2]}</div>`).join('')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-k3]');if(!b)return;const k=b.closest('.k3');$$('[data-k3]',k).forEach(x=>x.setAttribute('aria-selected',x==b));$$('[data-k3p]',k).forEach(p=>p.hidden=p.dataset.k3p!=b.dataset.k3)});
 /* SMARTER and SWOT drawn from each report's own figures, risks and decisions */
 function repKeys(r){const X=RX[r.id]||{},kp=(X.kpi||[]).filter(k=>k[3]&&k[3]!='—'),v=VER[r.id]||{},b=r.body,bad=(X.kpi||[]).filter(k=>k[4]=='watch'||k[4]=='act'),good=(X.kpi||[]).filter(k=>k[4]=='ok');
@@ -2443,6 +2454,52 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-go],[data-view]
 document.addEventListener('pointermove',e=>{if(document.body.classList.contains('navquiet')&&!e.target.closest('.vt'))document.body.classList.remove('navquiet')},{passive:true});
 document.addEventListener('keydown',e=>{if(e.key=='Tab')document.body.classList.remove('navquiet')});
 
+/* ============ acronym popovers: SMARTER and VERITAS, letters aligned, opened from any tag, letter or key bar ============ */
+const ACR={
+ smarter:{k:'SMARTER',t:'how every plan is written',c:'crim',
+  why:'SMART goals with two more steps, Evaluate and Readjust, so a plan keeps learning after it starts.',
+  align:'Each SMARTER plan is tied to one of the posting’s five areas and to a School priority, so a goal can be traced from the Dean’s decision to the team’s week.',
+  where:'Every plan area, report, plan item and scenario',
+  L:[['S','Specific','What exactly will be done, and for which priority?','Five foundation proposals for early literacy, not “more grants”'],
+     ['M','Measurable','Which number shows it worked?','Diversified share 37% to 44%'],
+     ['A','Achievable','Can the team do it with the time and budget it has?','121 of 130 staff days, within $330K'],
+     ['R','Relevant','Which School priority, and which posting area, does it serve?','Teacher and leader preparation · Area 2'],
+     ['T','Time-bound','By when, and what is the first date?','Letter of inquiry by January 6'],
+     ['E','Evaluate','How and when are results checked?','Monthly re-forecast; hold-out test for each new lever'],
+     ['R','Readjust','What changes if results miss?','No term sheet by March 31: move effort to foundations']]},
+ veritas:{k:'VERITAS',t:'the story every figure tells',c:'navy',
+  why:'Harvard’s motto, Veritas (truth), used here as a working frame for briefings, reports and donor letters. It is my frame, not a University policy.',
+  align:'The T is the anchor: no figure reaches the Dean or a donor until it is reconciled with Finance. The V and S tie each story back to the School’s mission: expanding opportunities and outcomes for learners everywhere.',
+  where:'Every report, letter, meeting brief, donor case and radar assessment',
+  L:[['V','Vision','Why does this matter to the School’s priorities?','Matches the early literacy priority'],
+     ['E','Experience','What is our history together, at the School and the University?','Two grants since 2023; cleared with the University'],
+     ['R','Results','What has their support already achieved?','140 coaches trained in 9 districts'],
+     ['I','Investment','What are we asking for, for what, and when?','$4.5M over five years, decision in March'],
+     ['T','Truth','Is every figure verified and reconciled?','Gifts tied to the ledger; clearance confirmed'],
+     ['A','Advancement','What is the one next step, and who takes it?','The Dean hosts lunch on January 21'],
+     ['S','Stewardship','How will we thank, report and renew?','Year-one impact report each September']]}};
+function acrBody(kind,f){const a=ACR[kind];return `<div class="acr-h acr-${a.c}"><b>${a.k}</b><span>${esc(a.t)}</span></div>
+ <ol class="acrl" aria-label="${a.k}, letter by letter">${a.L.map((l,i)=>`<li class="${f===i?'on':''}"><span class="acrL acr-${a.c}" aria-hidden="true">${l[0]}</span><div><b>${esc(l[1])}</b><span class="acrq">${esc(l[2])}</span><small>Example: ${esc(l[3])}</small></div></li>`).join('')}</ol>
+ <p class="acrn"><b>Why this frame.</b> ${esc(a.why)}</p><p class="acrn"><b>How it aligns.</b> ${esc(a.align)}</p><p class="acrn"><b>Where you see it.</b> ${esc(a.where)}.</p>
+ <div class="acrx"><span>${kind=='smarter'?'SMARTER sets the plan':'<button type="button" class="lnk" data-acr="smarter">SMARTER</button> sets the plan'} · ${kind=='veritas'?'VERITAS tells its story':'<button type="button" class="lnk" data-acr="veritas">VERITAS</button> tells its story'} · SWOT names what could help or hurt it</span></div>`}
+/* the popover sits beside what was clicked, so a report or letter stays open underneath */
+function acrOpen(kind,f,anchor){let el=$('#acr');if(!el){el=document.createElement('div');el.id='acr';el.setAttribute('role','dialog');el.setAttribute('aria-modal','false');document.body.appendChild(el)}
+ const a=ACR[kind];el.setAttribute('aria-label',a.k+': '+a.t);el.innerHTML=`<button type="button" class="acrc" aria-label="Close">×</button>${acrBody(kind,f)}`;el.hidden=false;el.classList.remove('show');
+ const W=Math.min(440,window.innerWidth-24),r=anchor?anchor.getBoundingClientRect():{left:12,bottom:80,top:80},vh=window.innerHeight;el.style.width=W+'px';
+ if(window.innerWidth<640){el.classList.add('sheet');el.style.left='';el.style.top=''}else{el.classList.remove('sheet');const h=Math.min(el.offsetHeight||520,vh-24);let x=Math.min(Math.max(12,r.left),window.innerWidth-W-12),y=r.bottom+8;if(y+h>vh-12)y=Math.max(12,r.top-h-8);if(y+h>vh-12)y=Math.max(12,vh-h-12);el.style.left=x+'px';el.style.top=y+'px'}
+ requestAnimationFrame(()=>el.classList.add('show'));ACRFROM=anchor||null;el.querySelector('.acrc').focus({preventScroll:true});
+ const on=el.querySelector('.acrl li.on');if(on)on.scrollIntoView({block:'nearest'})}
+let ACRFROM=null;
+function acrClose(){const el=$('#acr');if(!el||el.hidden)return false;el.hidden=true;el.classList.remove('show');if(ACRFROM&&document.contains(ACRFROM))ACRFROM.focus({preventScroll:true});ACRFROM=null;return true}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-acr]');if(b){e.preventDefault();e.stopPropagation();const [k,i]=b.dataset.acr.split(':');let kind=k;
+  if(k=='keys'){const sel=b.closest('.k3')&&b.closest('.k3').querySelector('[data-k3][aria-selected="true"]');kind=sel&&sel.dataset.k3=='ver'?'veritas':'smarter'}
+  acrOpen(kind,i!=null?+i:null,b);return}
+ if(e.target.closest('.acrc')||(!e.target.closest('#acr')&&$('#acr')&&!$('#acr').hidden))acrClose()},true);
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&acrClose()){e.stopImmediatePropagation();e.preventDefault()}},true);
+/* the two Dean's-view keys open the same aligned layout as a full popup */
+POP.smarter={t:'SMARTER · how every plan is written',h:()=>acrBody('smarter',null)+`<p class="note">Each of the five posting areas has its own SMARTER plan in This role view.</p>`};
+POP.veritas={t:'VERITAS · the story every figure tells',h:()=>acrBody('veritas',null)};
+
 /* ============ responsibilities as scannable rows: short title, deliverables, a measure you can read at a glance ============ */
 /* k: pct | money | count | mile. Current values are synthetic, as of the snapshot date. lb = lower is better */
 const RMETA={
@@ -2723,9 +2780,9 @@ function show(view,target,cb){const m=$('#main');const run=()=>{if(view!=CUR){CU
 
 /* ============ the three new sample sections ============ */
 function sampCard(kind,id,big){const r=kind=='rep'?REPORTS.find(x=>x.id==id):COMMS.find(x=>x.id==id),X=kind=='rep'?(RX[id]||{}):{};
- if(kind=='comm')return `<button class="card click scard" type="button" data-pop="comm:${id}"><div class="eyebrow">Letter or email · to ${esc(r.to)}</div><h3>${esc(r.k)}</h3><div class="sub">From ${esc(r.from)}</div><p>${r.ai?'<span class="aiflag">✦ AI assist draft · reviewed</span>':'<span class="tag t-syn">Written by a person</span>'} <span class="tag t-ver">VERITAS</span></p><span class="more">Open the draft ↗</span></button>`;
+ if(kind=='comm')return `<button class="card click scard" type="button" data-pop="comm:${id}"><div class="eyebrow">Letter or email · to ${esc(r.to)}</div><h3>${esc(r.k)}</h3><div class="sub">From ${esc(r.from)}</div><p>${r.ai?'<span class="aiflag">✦ AI assist draft · reviewed</span>':'<span class="tag t-syn">Written by a person</span>'} <button type="button" class="tag t-ver acrtag" data-acr="veritas" title="What VERITAS means">VERITAS</button></p><span class="more">Open the draft ↗</span></button>`;
  const k=(X.kpi||[]).slice(0,3);
- return `<div class="card scard${big?' sbig':''}"><div class="eyebrow">${esc(r.aud)} · ${esc(r.cad)}${r.when?' · '+esc(r.when):''}</div><h3>${esc(r.k)}</h3><p class="sub">${esc(r.body.h)}</p>${big&&X.chart?`<div class="sthumb">${thumb(X.chart)}</div>`:''}<div class="skpi">${k.map(x=>`<div><small>${esc(x[0])}</small><b>${esc(x[1])}</b></div>`).join('')}</div><p><span class="tag t-ver">VERITAS</span> ${X.an?`<span class="tag t-mod">${X.an.length} analyses</span>`:''}</p><button class="more" type="button" data-pop="rep:${id}">Open the full sample ↗</button></div>`}
+ return `<div class="card scard${big?' sbig':''}"><div class="eyebrow">${esc(r.aud)} · ${esc(r.cad)}${r.when?' · '+esc(r.when):''}</div><h3>${esc(r.k)}</h3><p class="sub">${esc(r.body.h)}</p>${big&&X.chart?`<div class="sthumb">${thumb(X.chart)}</div>`:''}<div class="skpi">${k.map(x=>`<div><small>${esc(x[0])}</small><b>${esc(x[1])}</b></div>`).join('')}</div><p><button type="button" class="tag t-ver acrtag" data-acr="veritas" title="What VERITAS means">VERITAS</button> ${X.an?`<span class="tag t-mod">${X.an.length} analyses</span>`:''}</p><button class="more" type="button" data-pop="rep:${id}">Open the full sample ↗</button></div>`}
 function sampSec(id,title,lede,feat,reps,comms){if(!reps.length){reps=[];const cc=comms;comms=[];return sec(id,'00',title,lede,`<div class="g2" style="grid-template-columns:1.25fr 1fr;align-items:start">${sampCard('rep',feat,true)}<div class="g1">${cc.map(c=>sampCard('comm',c)).join('')}</div></div>`)}return sec(id,'00',title,lede,`<div class="g2" style="grid-template-columns:1.25fr 1fr;align-items:start">${sampCard('rep',feat,true)}<div class="g1">${reps.map(r=>sampCard('rep',r)).join('')}</div></div>${comms.length?`<h3 style="margin-top:14px">Letters and emails that go with them</h3><div class="g3">${comms.map(c=>sampCard('comm',c)).join('')}</div>`:''}`)}
 
 /* keep the group chip of the section on screen marked as current */
