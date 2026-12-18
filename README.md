@@ -1,25 +1,29 @@
 # Advancement Strategy Hub · HGSE
 
-Work sample by Narissara Khomkhai for the Chief of Advancement role at the Harvard Graduate School of Education (req 004611SR).
+Work sample by Narissara Khomkhai for the Chief of Advancement role at the Harvard Graduate School of Education ([posting, requisition 004611SR](https://careers.harvard.edu/job/chief-of-advancement-in-cambridge-ma-united-states-jid-2695)).
 
-Open `index.html`. One self-contained page, no build step.
+Open `index.html`. One self-contained page, no build step. Snapshot as of December 17, 2026; published facts checked December 18, 2026.
 
-- **Dean’s view**: a 5,000-run forecast simulation, model insights, five questions, decisions with options, a gap-closing what-if with ten levers (conventional, alumni and volunteers, behavioral science, individual and digital giving, catalytic capital), where fundraising is heading 2027 to 2030 with cited evidence, a human-at-the-helm AI policy and early signals
-- **This role view**: the School priorities funding plan and roadmap, all 24 responsibilities in the posting’s order, each with SMARTER, VERITAS and SWOT, plus model cards, the first 90 days, decision rights, risks and ten standard procedures
-- **Report/communication samples** now include governance, budget and finance (midyear forecast draft, budget and ROI, close forecast, gift policy), stewardship (GivingTuesday results, thank-you speed, endowed fund report) and the daily calendar year-end digest. Every report, letter and brief carries a VERITAS check and an analysis. The fiscal-year wheel shows dollars, gift load and every calendar, and every plan item opens its details with a worked sample
-- **Framing**: the header says what the work sample proves, links the posting (requisition 004611SR) and marks the page as a snapshot as of December 17, 2026. The Dean’s view opens with the operating model in one line (Dean and Chief of Advancement jointly accountable; the Chief of Advancement supervises the Executive Director; Communications & Engagement as peer) and an About and sources panel
-- **Point of view and rigor**: a “why this role, why now” paragraph opens the Dean’s view; the odds read 31% with no new action and 50% with the recommended levers; a status legend defines On track, Watch and Act now; each panel has empty, stale, unavailable and error states; a confidentiality example masks one fictional donor record by role and logs restricted views; odds changes are announced once to screen readers
-- **Judgment and the ask**: the thesis is the hero headline; the hero gives last year’s $36.9M baseline and the do-nothing odds; decisions name who carries them out; one declined, one deferred and one got-wrong card; team- and donor-facing questions; model notes with assumptions, triggers that would change the plan and a version stamp; a closing ask to the Dean and the hiring committee; deep links such as #levers and #radar
-- **Levers with a cost side**: every lever shows its added cost, staff days and return per dollar; five core levers, three more under “What I would test next” (monthly giving, DAF-ready giving and suggested amounts are one lever); the recommendation boundary (I recommend, the Dean approves, the Executive Director manages the budget) is stated
-- **This role view**: each of the 24 responsibilities is a scannable row with a short title, the posting’s words, deliverable chips, and a measure drawn as start, now and target with status, deadline and owner
-- **Posting coverage** (Reports view, “Samples by posting responsibility”): all 24 responsibilities in the posting have at least one worked sample, and each responsibility row in This role view links straight to its samples. New this round: annual advancement plan, monthly external-relations update, quarterly engagement scorecard, weekly campaign readiness, quarterly prospect pools, due diligence log and decision memo, quarterly portfolio review, service catalog, revenue-model tracker, yearly investment case, director scorecard, team monthly report, staff pulse, staffing plan, story pipeline, a joint monthly review with Communications & Engagement and a meeting follow-up note
-- **ROI and KPIs in every go/no-go**: each funder on the radar shows its pursuit cost (staff days at $650 plus direct costs), expected return per $1 and the KPIs to track. Go needs at least $10 back for every $1, about the office’s average of $9.5. Each revenue model shows its three-year cost, expected return, ROI, a leading and a result KPI, and a decision (Go: test it, Gate first if the risk is high, Not now under $5 per $1). All figures are synthetic
-- **International giving** (Partners’ view): modeled alumni and participation by region abroad, Harvard’s published routes for donors in Canada, Mexico, the UK and Hong Kong (with sources), the federal foreign-gift reporting rule (Section 117), a plan by quarter and an international gift intake procedure
-- **Funding radar** (Partners’ view) scans 22 fictional funders, matches each to a School priority by text similarity, estimates award odds with an explainable logistic model (backtested on synthetic past applications), and recommends Go, Cultivate first or No-go, with stop rules for eligibility, endorsement and learner data
-- **Three keys** (SMARTER, VERITAS, SWOT, plus the matching procedure) appear on every report, brief, letter, plan item and radar assessment
-- **Navigation** is grouped by priority in every view, and the full index opens on a priority map with filters by type
-- **Partners’ view**: a geo-map (published international enrollment by country, modeled alumni, donors and prospects by country and state, Dean travel and partners) and eight donor case files, each with an overview, an open team chat log, a restricted Sensitive tab, a VERITAS brief and communications, plus portfolio analytics
-- **Team view**: Team update across all cases, the Team helper, workload and cover, access and audit
-- **Report/communication samples**: Harvard-scale facts, 36 reports in one master format by audience and cadence, six meeting briefs, a fiscal-year calendar weighted by monthly volume with six calendar layers, 13 letters and memos with release checks campaign readiness and board materials
+## A five-minute review
 
-All data is synthetic except the facts linked to the School’s and the University’s own pages. The models are trained inside the page on 4,000 synthetic records. The AI assist and the Team helper run on fixed rules. No AI service is called.
+1. **The Dean’s brief**: the thesis, the FY26 baseline ($36.9M) and the FY27 odds
+2. **Three decisions**: what the Dean decides, by when, and who carries each out
+3. **Diversification and scenarios**: three strategic scenarios and eight levers
+4. **Mission to impact**: each School priority, its published program and its measure of educational impact
+5. **Operating model and first 90 days**: the Dean decides, I recommend, the Executive Director runs the approved budget
+
+## What is in each view
+
+- **Dean’s view**: the forecast, three strategic scenarios (Recommended, Corporate downside, Capacity constrained), eight levers with cost and staff days, decisions with options, three illustrative judgment scenarios, model notes, where fundraising is heading 2027 to 2030, and the ask
+- **This role view**: all 24 responsibilities in the posting’s order, the funding plan with the eight-step mission-to-impact lifecycle, the data architecture (seven sources, one governed model, reconciliation checks), the first 90 days, decision rights, risks and 12 standard procedures
+- **Partners’ view**: eight fictional donor case files, the funding radar (22 fictional funders with modeled odds, ROI and KPIs), five real funders with their published rules (kept apart from the radar), international giving and the geo-map
+- **Team view**: Team update, the Team Helper, 11 coordination workflows with draft emails, open requests with internal and waiting time kept apart, workload and cover, access and audit
+- **Report/communication samples**: 36 reports by audience and cadence, 6 meeting briefs and 13 letters and memos, covering all 24 posting responsibilities, plus the fiscal-year calendar wheel
+
+## The forecast model (v1.0)
+
+5,000 simulated years, run in the page. Each year draws one shared economic factor, one effect per funder (7 funders hold two large proposals each), a decision month for each proposal with possible slips past June 30, the unsigned corporate yes at 30% until a term sheet is signed, and each lever from its own range. With no new action, 33% of years reach the $42M goal. With the recommended levers, 61%: more likely than not, but still an uncertain outcome. Without the corporate term sheet, the recommended plan falls to 55%; the corporate downside plan gets back to 58% but needs more staff days than are available.
+
+## What is real and what is not
+
+All data is synthetic except the facts linked to the School’s, the University’s and the funders’ own pages. The models are trained in the page on synthetic records: a technical demonstration, not a validated forecast. The judgment scenarios are illustrative, not events from my career. The role-based views show the access pattern only; data in a public page is not protected by choosing a role. The Team Helper runs on fixed rules. No AI service is called.
