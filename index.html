@@ -473,6 +473,19 @@ details.more-lev{border:1px dashed #c9d3e2;border-radius:8px;padding:4px 10px;ma
 @media print{.pulse,.subnav,.grpband,.ctas,.filt,.rctl,.k3bar,.thumb .en{display:none!important}.k3p[hidden]{display:block!important}.top .who a{color:inherit}a[href^="http"]::after{content:""}body{font-size:11pt}.sec{padding:10px 0!important}}
 .g1>*,.g2>*,.g3>*,.g4>*,.g5>*,.card{min-width:0}.card svg{max-width:100%;height:auto}.tw{max-width:100%;overflow-x:auto}
 @media (max-width:900px){.wheelwrap{grid-template-columns:1fr!important}}.rbig{flex-wrap:wrap}
+/* sub-nav row: groups only, each opens its sections */
+nav.views .subnav .wrap{flex-wrap:wrap!important;overflow:visible!important;gap:6px 8px}
+.subnav .sg{position:relative}
+.subnav .sgb{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--navy)!important}
+.subnav .sgb small{font-weight:400;color:var(--mute)}
+.subnav .sgb.cur{background:var(--navy);border-color:var(--navy);color:#fff!important}.subnav .sgb.cur small{color:#dfe7f3}.subnav .sgb.cur .gn{background:#fff;color:var(--navy)}
+.subnav .sgp{display:none;position:absolute;top:calc(100% + 4px);left:0;z-index:60;min-width:280px;max-width:min(360px,92vw);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 26px rgba(20,35,60,.16);padding:6px}
+.subnav .sg:hover .sgp,.subnav .sgb[aria-expanded="true"]+.sgp{display:block}
+.subnav .sgp button{display:block;width:100%;text-align:left;border:0;border-radius:6px;padding:6px 8px;background:none;font-size:.9rem;color:var(--ink)}
+.subnav .sgp button:hover,.subnav .sgp button:focus{background:var(--wash2);color:var(--navy)}
+.subnav .sgp button small{display:block;color:var(--mute);font-size:.76rem}
+@media (max-width:640px){.subnav .sgb{font-size:.8rem;padding:3px 9px}.subnav .sgb small{display:none}.subnav .synbadge{font-size:.72rem}#subnav{position:relative}.subnav .sg{position:static}.subnav .sgp{left:8px!important;right:8px!important;min-width:0;max-width:none}}
+@media (hover:none){.subnav .sg:hover .sgp{display:none}.subnav .sgb[aria-expanded="true"]+.sgp{display:block}}
 </style>
 </head>
 <body>
@@ -2145,8 +2158,12 @@ function grpOf(v){return (GROUPS[v.id]||[['Sections',v.secs.map(s=>s[0])]]).map(
 function nav(){$('#nav').innerHTML=VIEWS.map(v=>`<div class="vt"><button type="button" data-view="${v.id}" aria-current="${CUR==v.id}">${esc(v.label)} ▾</button><div class="dd"><div class="box gbox">${grpOf(v).map(([gi,gl,ss])=>`<div class="ddg"><div class="ddh"><span class="gn">${gi+1}</span>${esc(gl)}</div>${ss.map(s=>`<button type="button" data-go="${s[0]}">${esc(s[1])}<small>${esc(s[2])}</small></button>`).join('')}</div>`).join('')}</div></div></div>`).join('')+`<span class="navsp"></span><button class="prbtn" type="button" id="printall">Print</button><button class="idxbtn" type="button" id="idxb">☰ Full index</button>`;
  const stale=CASES.filter(c=>c.last>30).length;
  $('#pulse').innerHTML=`<div class="wrap">${[['Raised to date',M(D.ytd),'cum'],['Middle forecast',M(D.fc),'fan'],['Scenarios reaching $42M',pct(D.pGoal),'hist'],['From beyond alumni','42%','div'],['Top-10 donor share','54%','lorenz'],['Cases past 30 days',stale+' of '+CASES.length,'cases']].map(p=>`<button type="button" data-${p[2]=='cases'?'go':'ch'}="${p[2]}"><small>${p[0]}</small><b>${p[1]}</b></button>`).join('')}</div>`;wire($('#pulse'));
- const V=VIEWS.find(v=>v.id==CUR);let last=-1;
- $('#subnav').innerHTML=(V?V.secs.map(s=>{const g=SGRP[s[0]]||[0,''];const lab=g[0]!=last?`<span class="sgl" aria-hidden="true">${g[0]+1} · ${esc(g[1])}</span>`:'';last=g[0];return lab+`<button type="button" data-go="${s[0]}">${esc(s[1].length>34?s[1].slice(0,33)+'…':s[1])}</button>`}).join(''):'')+'<span class="synbadge">Synthetic demo data</span>';wire($('#subnav'));
+ const V=VIEWS.find(v=>v.id==CUR);
+ $('#subnav').innerHTML='<span class="synbadge">Synthetic demo data</span>'+(V?grpOf(V).filter(g=>g[2].length).map(([gi,gl,ss])=>`<div class="sg"><button type="button" class="sgb" data-sg="${gi}" aria-expanded="false" aria-haspopup="true"><span class="gn">${gi+1}</span>${esc(gl)} <small>${ss.length}</small> ▾</button><div class="sgp" role="menu">${ss.map(s=>`<button type="button" role="menuitem" data-go="${s[0]}">${esc(s[1])}<small>${esc(s[2])}</small></button>`).join('')}</div></div>`).join(''):'');
+ wire($('#subnav'));
+ $$('#subnav .sgb').forEach(b=>b.onclick=e=>{e.stopPropagation();const open=b.getAttribute('aria-expanded')=='true';$$('#subnav .sgb').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded',String(!open))});
+ $$('#subnav .sgp [data-go]').forEach(x=>x.addEventListener('click',()=>$$('#subnav .sgb').forEach(y=>y.setAttribute('aria-expanded','false'))));
+ sgMark();
  $('#idxb').onclick=openIndex;$('#printall').onclick=()=>window.print();wire($('#nav'))}
 /* put sections in priority order, add a band at the start of each group, number them in order */
 function orderMain(view){const m=$('#main'),V=VIEWS.find(v=>v.id==view);if(!V)return;const secs=V.secs.map(s=>document.getElementById(s[0])).filter(Boolean);let last=-1,n=0;
@@ -2159,6 +2176,12 @@ function sampCard(kind,id,big){const r=kind=='rep'?REPORTS.find(x=>x.id==id):COM
  const k=(X.kpi||[]).slice(0,3);
  return `<div class="card scard${big?' sbig':''}"><div class="eyebrow">${esc(r.aud)} · ${esc(r.cad)}${r.when?' · '+esc(r.when):''}</div><h3>${esc(r.k)}</h3><p class="sub">${esc(r.body.h)}</p>${big&&X.chart?`<div class="sthumb">${thumb(X.chart)}</div>`:''}<div class="skpi">${k.map(x=>`<div><small>${esc(x[0])}</small><b>${esc(x[1])}</b></div>`).join('')}</div><p><span class="tag t-ver">VERITAS</span> ${X.an?`<span class="tag t-mod">${X.an.length} analyses</span>`:''}</p><button class="more" type="button" data-pop="rep:${id}">Open the full sample ↗</button></div>`}
 function sampSec(id,title,lede,feat,reps,comms){if(!reps.length){reps=[];const cc=comms;comms=[];return sec(id,'00',title,lede,`<div class="g2" style="grid-template-columns:1.25fr 1fr;align-items:start">${sampCard('rep',feat,true)}<div class="g1">${cc.map(c=>sampCard('comm',c)).join('')}</div></div>`)}return sec(id,'00',title,lede,`<div class="g2" style="grid-template-columns:1.25fr 1fr;align-items:start">${sampCard('rep',feat,true)}<div class="g1">${reps.map(r=>sampCard('rep',r)).join('')}</div></div>${comms.length?`<h3 style="margin-top:14px">Letters and emails that go with them</h3><div class="g3">${comms.map(c=>sampCard('comm',c)).join('')}</div>`:''}`)}
+
+/* keep the group chip of the section on screen marked as current */
+function sgMark(){const V=VIEWS.find(v=>v.id==CUR);if(!V)return;const nv=$('nav.views'),y=(nv?nv.offsetHeight:0)+20;let cur=0;V.secs.forEach(s=>{const el=document.getElementById(s[0]);if(el&&el.getBoundingClientRect().top<=y+40)cur=(SGRP[s[0]]||[0])[0]});$$('#subnav .sgb').forEach(b=>b.classList.toggle('cur',+b.dataset.sg==cur))}
+let SGT=0;window.addEventListener('scroll',()=>{if(SGT)return;SGT=setTimeout(()=>{SGT=0;sgMark()},120)},{passive:true});
+document.addEventListener('click',e=>{if(!e.target.closest('#subnav .sg'))$$('#subnav .sgb').forEach(b=>b.setAttribute('aria-expanded','false'))});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')$$('#subnav .sgb').forEach(b=>b.setAttribute('aria-expanded','false'))});
 
 /* ============ roles, state ============ */
 const ROLES=['Dean','Chief of Advancement','Executive Director','Director of Foundation Relations','Director of Development','Associate Director, Annual Fund','Chief Communications & Engagement Officer','Advancement data and operations'];
