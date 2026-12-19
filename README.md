@@ -31,3 +31,11 @@ The top menu follows the posting’s five responsibility areas: Institutional an
 ## What is real and what is not
 
 All data is synthetic except the facts linked to the School’s, the University’s and the funders’ own pages. Published facts were checked on December 18, 2026: Fall 2026 enrollment and people, FY2025 student aid, 2025–26 degrees, 2026–27 Ed.M. cost, the School’s 2026 launches, and the 2025–2026 giving, tax and federal funding context. Real funders and donors appear only as published, never with invented amounts or in a synthetic pipeline. Project targets, scores, staff days and proposed milestones are synthetic. The models are trained in the page on synthetic records: a technical demonstration, not a validated forecast. The judgment scenarios are illustrative, not events from my career. The role-based views show the access pattern only; data in a public page is not protected by choosing a role. The Team Helper runs on fixed rules. No AI service is called.
+
+## Look and layout
+
+The page follows the same frame as my other work samples: a gold banner with the requisition and data notes, a navy masthead with my initials, name and role, the FY27 close countdown, Print and Full index; a Start here row with the five audience views and contact links; a navy bar with the posting’s five areas; a navy opening with a gold headline; and a floating pager that shows the section number and moves to the previous or next section.
+
+## Career profile
+
+`career-profile.html` is my career profile for this role, linked from the Start here row. It holds the experience behind the work sample: career evidence, platform conversions, HGSE fit, an analytics and AI roadmap, and credentials.

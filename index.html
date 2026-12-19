@@ -579,32 +579,87 @@ button.acrtag{cursor:pointer;font-family:inherit;border:0}button.acrtag:hover,bu
 .leastsure{border-left:4px solid var(--gold,#c98a12);background:#fffaf0;border-radius:8px;padding:8px 12px;margin-top:10px}.leastsure p{margin:4px 0}
 .basis{border-left:4px solid #1d3557;margin-bottom:10px}.basis p{margin:4px 0}.dcase tr.on td{background:#eef6f1}.scnlink{margin-top:6px}
 .sgp .snum{display:inline-block;min-width:24px;font-weight:700;color:var(--crimson,#a51c30);margin-right:4px}
+header.top .who{display:flex;flex-direction:column;align-items:flex-end;align-self:stretch}.who .topr{display:flex;gap:6px;margin-top:auto;padding-top:10px}@media (max-width:900px){header.top .who{align-items:flex-start}}.topr .prbtn,.topr .idxbtn{padding:5px 14px}
+#nav .navidx{display:none;flex:none}nav.views.past #nav .navidx{display:inline-flex}
+#nav{flex-wrap:nowrap}#nav .vt.va{flex:1 1 0;min-width:0}.va .areab{max-width:none!important;width:100%;justify-content:flex-start}#nav .vt.vu{flex:none}
+@media (max-width:900px){#nav{flex-wrap:wrap}#nav .vt.va{flex:1 1 calc(50% - 6px)}}
+@media print{.topr,.navidx{display:none!important}}
+/* text uses the room it has; no single-word last lines */
+.top .lede,.top .frame,.sh p,.sh h2,.lede2,.assert,.jlead,.jclose{max-width:none!important}
+.sh>div:first-child{flex:1 1 640px;min-width:0}
+p,li,dd,td,.sub,.note,h1,h2,h3,h4,.lede,.frame{text-wrap:pretty}
+
+/* ===== masthead, start row, navy section bar, pager ===== */
+:root{--hnavy:#13243b;--hgold:#e9c46a;--hgold2:#a5762a;--hslate:#4c6876;--hink:#1f2a30}
+body{background:#fbfbfa;color:var(--hink);overflow-x:clip}
+.banner{display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px;background:#f7efe1;color:#6e4f19;border-bottom:1px solid #e8d9bd;padding:5px 14px;font-size:12.5px;line-height:1.5;text-align:center}
+header.top.mh{background:var(--hnavy);color:#fff;border:0;padding:0;box-shadow:none}
+header.top.mh::before{display:none}
+.mh-bar{display:flex!important;align-items:center;gap:14px;min-height:58px;padding:7px 0!important;grid-template-columns:none!important}
+.mh .me{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;min-width:0;flex:1 1 auto}
+.mh-mark{flex:none;width:38px;height:38px;border-radius:9px;background:#a51c30;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;letter-spacing:.05em}
+.mh-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}.mh-txt b{font-size:18px}.mh-txt small{font-size:13px;color:#c9d3df}
+.mh-tools{display:flex;align-items:center;gap:8px;flex:none}
+.mh-due{display:inline-flex;align-items:center;gap:6px;background:#fbf3e4;border:1px solid #ead8b5;color:#6b4b14;border-radius:16px;padding:4px 12px;font-size:13px;white-space:nowrap}
+.mh .topr{display:flex;gap:8px;margin:0;padding:0}
+.mh .prbtn{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:16px;padding:5px 14px}
+.mh .idxbtn{background:#a51c30;color:#fff;border:1px solid #a51c30;border-radius:16px;padding:5px 14px;font-weight:700}
+.sf-row{background:#e8edf3;border-bottom:1px solid #d5dde7;color:var(--hink)}
+.sf-row .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.sfh{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;margin-right:4px}
+.srow{display:flex;gap:8px;flex-wrap:wrap}
+.srow button{font:inherit;font-size:14.5px;background:#fff;color:var(--hink);border:1px solid #c8d1dc;border-radius:18px;padding:5px 15px;cursor:pointer}
+.srow button[aria-current="true"]{background:var(--hnavy);color:#fff;border-color:var(--hnavy)}
+.srow button:hover{border-color:var(--hnavy)}
+.sf-ct{margin-left:auto;display:flex;gap:12px;font-size:13px;color:#4c5966;flex-wrap:wrap}.sf-ct a{color:#4c5966}
+nav.views{background:#fbfbfa}
+nav.views>#nav{background:var(--hnavy);max-width:none;padding:6px max(20px,calc(50% - 570px));border-bottom:3px solid #a51c30;gap:6px}
+#nav .vt.vu{display:none}
+.va .areab{background:transparent!important;color:#d5dde7!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none!important;font-weight:700;padding:8px 6px!important;justify-content:center!important}
+.va .areab .gn{background:#3a4a60!important;color:#fff!important}
+.va .areab[aria-current="true"]{color:#fff!important;border-bottom-color:var(--hgold)!important}
+.va .areab[aria-current="true"] .gn{background:var(--hgold)!important;color:var(--hnavy)!important}
+.va .areab:hover{color:#fff!important}
+#nav .navidx{background:#a51c30;color:#fff;border:0;border-radius:16px}
+/* the opening: navy, gold headline */
+.herob{background:var(--hnavy);color:#c9d3df;margin:-28px calc(50% - 50vw) 18px;padding:30px calc(50vw - 50%) 30px;text-align:center}
+.herob .eyebrow{color:#e9a3b2!important;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+.herob .herothesis{color:var(--hgold)!important;margin:8px auto 14px;max-width:900px}
+.herob .heroN{justify-content:center;text-align:left}
+.herob .heroN .n{color:#fff}.herob .heroN .n small{color:#c9d3df}
+.herob .ctx{color:#dfe6ee}.herob .ctx b{color:#fff}.herob .ctx .more{color:var(--hgold)}
+.herob .tag.t-mod{background:#2b3d58;color:#e9c46a}
+.herob .info{background:transparent;color:#fff;border-color:#8796ab}
+/* floating pager */
+.pager{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #d5dde7;border-radius:30px;padding:6px 8px;box-shadow:0 4px 18px rgba(19,36,59,.14);max-width:320px}
+.pager button{width:34px;height:34px;border-radius:50%;border:1px solid #c8d1dc;background:#fff;color:var(--hnavy);font-size:16px;cursor:pointer;flex:none}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager .pt{min-width:0;line-height:1.2}.pager .pt small{display:block;color:#5d6970;font-size:11.5px}.pager .pt b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+@media (max-width:900px){.sf-ct{margin-left:0}.mh-due{display:none}.pager{right:10px;bottom:10px}.pager .pt b{max-width:120px}}
+@media print{.banner,.sf-row,.pager,#nav{display:none!important}header.top.mh{background:#fff;color:#000}.herob{background:#fff;color:#000;margin:0;padding:0}.herob .herothesis{color:#13243b!important}}
+.herosub{color:#c9d3df;font-size:15px;margin:12px 0 0}
+.sf-row .wrap{justify-content:flex-start!important}
+.mh-ct{display:flex;gap:12px;font-size:12.5px;color:#c9d3df;flex-wrap:wrap;justify-content:flex-end}.mh-ct a{color:#c9d3df}
+#nav .navidx{padding:5px 14px!important;font-size:14px!important;align-self:center}
+@media (max-width:1100px){.mh-ct{display:none}}
+@media (max-width:600px){.banner span:last-child{display:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap">
-    <div>
-      <div class="eyebrow">Work sample · Chief of Advancement, Harvard Graduate School of Education</div>
-      <h1>Advancement Strategy Hub</h1>
-      <p class="lede">A working prototype of the operating system I would build in my first quarter as Chief of Advancement.</p>
-      <p class="frame">Built against the posting: <a href="https://careers.harvard.edu/job/chief-of-advancement-in-cambridge-ma-united-states-jid-2695" target="_blank" rel="noopener">Chief of Advancement, HGSE, requisition 004611SR ↗</a> · <b>Snapshot as of December 17, 2026</b>: a frozen demo with synthetic data. A live version would refresh nightly from the system of record.</p>
-      <span class="chip">Snapshot · December 17, 2026 · synthetic data</span><span class="chip">Roles are used, never names</span><span class="chip">Models and AI assist run in your browser · no AI service is called</span>
-    </div>
-    <div class="who">
-      <strong>Narissara Khomkhai</strong>
-      <a href="mailto:Narissa.K9@proton.me">Narissa.K9@proton.me</a>
-      <span>617-852-9805</span>
-      <a href="https://www.linkedin.com/in/narissara/" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
+<div class="banner"><b>Work sample by Narissara Khomkhai · Requisition 004611SR</b><span>A proposed advancement strategy, not an HGSE or Harvard document. Figures are synthetic except the published facts, each linked to its source.</span><span>Snapshot as of December 17, 2026 (synthetic records) · Public sources checked <b>Dec 18, 2026</b> · Roles are used, never names · Models run in your browser; no AI service is called</span></div>
+<header class="top mh">
+  <div class="wrap mh-bar">
+    <a class="me" href="#main"><span class="mh-mark" aria-hidden="true">NK</span><span class="mh-txt"><b>Narissara Khomkhai</b><small>Work sample · Chief of Advancement · Harvard Graduate School of Education</small></span></a>
+    <div class="mh-tools"><span class="mh-due" id="mhdue"></span><span class="topr" id="topr"></span></div>
   </div>
+  <div class="sf-row"><div class="wrap"><b class="sfh">Start here</b><span id="srow" class="srow" role="group" aria-label="The same work, by audience"></span><span class="sf-ct"><a href="career-profile.html">Career profile ↗</a><a href="https://careers.harvard.edu/job/chief-of-advancement-in-cambridge-ma-united-states-jid-2695" target="_blank" rel="noopener">Posting 004611SR ↗</a><a href="mailto:Narissa.K9@proton.me" title="Narissa.K9@proton.me">Email</a><span>617-852-9805</span><a href="https://www.linkedin.com/in/narissara/" target="_blank" rel="noopener">LinkedIn ↗</a></span></div></div>
 </header>
 <nav class="views" aria-label="The posting’s five responsibility areas"><div class="wrap" id="nav"></div><div class="pulse" id="pulse"></div><div class="subnav"><div class="wrap" id="subnav"></div></div></nav>
 <div id="srlive" class="sr" aria-live="polite" aria-atomic="true"></div>
-<main id="main" tabindex="-1"><div class="grpband"><div class="wrap"><span class="gn">1</span><b>Decide now</b><span class="gl">The year at a glance · Judgment, amplified · Decisions for the next 45 days · What closes the gap · Lever packages · Decision cases · Model notes · Five questions the Dean will ask</span></div></div><section class="sec" id="d-start"><div class="wrap"><div class="eyebrow">Dean’s view · snapshot as of December 17, 2026 · synthetic demo data</div>
- <h2 class="herothesis">Turn the School’s momentum into diversified, durable revenue.</h2>
- <div class="heroN"><div class="n">$40.0M <small>of $42.0M</small></div><div class="ctx"><span class="tag t-mod">Model</span> Middle forecast for FY27, against <b>$36.9M raised in FY26</b> (goal $36.0M). If we do nothing new, <b>33% of simulated years</b> reach the goal; with the recommended levers on, <b>61%</b>: more likely than not, but still <b>an uncertain outcome</b>, not a confident recovery. With those levers, <b>29%</b> of simulated years reach both $42M and the 44% diversified share. 8 in 10 land between <b>$34.6M</b> and <b>$46.1M</b>. <button class="info" type="button" data-pop="method" aria-label="How the simulation works">i</button> <button class="more" type="button" data-go="mnotes">Model notes ↗</button></div></div>
+<main id="main" tabindex="-1"><div class="grpband"><div class="wrap"><span class="gn">1</span><b>Decide now</b><span class="gl">The year at a glance · Judgment, amplified · Decisions for the next 45 days · What closes the gap · Lever packages · Decision cases · Model notes · Five questions the Dean will ask</span></div></div><section class="sec" id="d-start"><div class="wrap"><div class="herob"><div class="eyebrow">Advancement Strategy Hub · Dean’s view</div><h2 class="herothesis">Turn the School’s momentum into diversified, durable revenue.</h2><div class="heroN"><div class="n">$40.0M <small>of $42.0M</small></div><div class="ctx"><span class="tag t-mod">Model</span> Middle forecast for FY27, against <b>$36.9M raised in FY26</b> (goal $36.0M). If we do nothing new, <b>33% of simulated years</b> reach the goal; with the recommended levers on, <b>61%</b>: more likely than not, but still <b>an uncertain outcome</b>, not a confident recovery. With those levers, <b>29%</b> of simulated years reach both $42M and the 44% diversified share. 8 in 10 land between <b>$34.6M</b> and <b>$46.1M</b>. <button class="info" type="button" data-pop="method" aria-label="How the simulation works">i</button> <button class="more" type="button" data-go="mnotes">Model notes ↗</button></div></div><p class="herosub">A working prototype of the operating system I would build in my first quarter as Chief of Advancement.</p></div>
+ 
+ 
  <div class="pov"><div class="eyebrow">Why this role, why now</div><p>Gifts are 21% ahead of last year, and the School’s research and graduates reach every part of education. That momentum is under-used: the top 10 donors give 54% of new money, and a handful of large proposals decide the year.</p><p>The answer is more funders beyond alumni, money that recurs, catalytic partners, and one operating rhythm shared by the Dean, the Executive Director and the team. <b>What it replaces:</b> a monthly static report, separate spreadsheets and donor email threads.</p></div><div class="leastsure"><div class="eyebrow">The call I am least sure of</div><p>Whether corporate revenue recovers this year.</p><p>If the term sheet does not come and nothing changes, the recommended package falls to <b>55%</b>. There are two ways back. <b>Decision case B</b> defers the catalytic facility and adds alumni engagement and peer asks: <b>60%</b>, within the budget and the 130 staff days. <b>Decision case A</b> keeps the facility: <b>58%</b>, but it needs 136 staff days, 6 more than the team has. <b>The Dean chooses.</b> <button class="more" type="button" data-go="d-case">Compare the decision cases ↗</button></p></div>
  <div class="five"><div class="eyebrow">A five-minute review</div><ol><li><button type="button" data-go="d-start"><span class="fivem">Minute 1</span><b>The Dean’s brief</b><small>Thesis and the key numbers</small></button></li><li><button type="button" data-go="d-dec"><span class="fivem">Minute 2</span><b>Three decisions</b><small>What the Dean decides, by when</small></button></li><li><button type="button" data-go="d-gap"><span class="fivem">Minute 3</span><b>Levers, packages and the decision case</b><small>What closes the gap, at what cost</small></button></li><li><button type="button" data-go="priorities"><span class="fivem">Minute 4</span><b>Mission to impact</b><small>Priorities, programs and measures</small></button></li><li><button type="button" data-go="opmodel"><span class="fivem">Minute 5</span><b>Operating model and first 90 days</b><small>Who decides, who runs it</small></button></li></ol></div><div class="thesis"><b>First 90 days, three promises:</b> <button class="pchip2" type="button" data-pop="rep:r-dean">1 · One set of numbers in front of the Dean every Monday ↗</button><button class="pchip2" type="button" data-go="signals">2 · Models flag, people decide ↗</button><button class="pchip2" type="button" data-go="cases">3 · One record per donor, sensitive details apart ↗</button></div>
  <div class="slegend" role="note" aria-label="What the statuses mean"><b>What the statuses mean</b><span><span class="st ok">On track</span> At or above plan pace (within 5%), and its dates are holding</span><span><span class="st watch">Watch</span> 5% to 10% behind plan pace, or a date at risk: the owner has a fix</span><span><span class="st act">Act now</span> More than 10% behind plan, or a decision is due this month</span></div>
@@ -1541,7 +1596,7 @@ function openIns(i){const x=INSIGHTS()[i];openPop(esc(x.h),`<p><span class="aifl
 
 const RENDER={};
 RENDER.dean=()=>{const keys=`<div class="keys"><button class="key" type="button" data-pop="smarter"><strong>SMARTER</strong><span>how each plan is written</span></button><button class="key" type="button" data-pop="veritas"><strong>VERITAS</strong><span>the story every figure tells</span></button><button class="key" type="button" data-pop="swot"><strong>SWOT</strong><span>where the office stands</span></button><button class="key" type="button" data-pop="oneharvard"><strong>One Harvard</strong><span>School data, shared definitions</span></button></div>`,dv=ENG.mc.div;
- let h=sec('d-start','','','',`<div class="eyebrow">Dean’s view · snapshot as of ${D.asOf} · synthetic demo data</div>
+ let h=sec('d-start','','','',`<div class="eyebrow">Dean’s view</div>
  <h2 class="herothesis">Turn the School’s momentum into diversified, durable revenue.</h2>
  <div class="heroN"><div class="n">${M(D.fc)} <small>of $42.0M</small></div><div class="ctx">${T.mod} Middle forecast for FY27, against <b>$36.9M raised in FY26</b> (goal $36.0M). If we do nothing new, <b>${pct(D.pGoal)} of simulated years</b> reach the goal; with the recommended levers on, <b>${pct(PREC)}</b>. 8 in 10 land between <b>${M(D.lo)}</b> and <b>${M(D.hi)}</b>. <button class="info" type="button" data-pop="method" aria-label="How the simulation works">i</button> <button class="more" type="button" data-go="mnotes">Model notes ↗</button></div></div>
  <div class="pov"><div class="eyebrow">Why this role, why now</div><p>Gifts are 21% ahead of last year, and the School’s research and graduates reach every part of education. That momentum is under-used: the top 10 donors give 54% of new money, and a handful of large proposals decide the year.</p><p>The answer is more funders beyond alumni, money that recurs, catalytic partners, and one operating rhythm shared by the Dean, the Executive Director and the team. <b>What it replaces:</b> a monthly static report, separate spreadsheets and donor email threads.</p></div><div class="leastsure"><div class="eyebrow">The call I am least sure of</div><p>Whether corporate revenue recovers this year.</div>
@@ -2805,16 +2860,16 @@ function ddrChip(key){const [a,i]=key.split('.').map(Number),it=AREAS[a-1]&&AREA
 
 /* ============ primary navigation by the posting’s five responsibility areas; audience views as a secondary menu ============ */
 const NAVA=[
- {n:1,k:'Institutional and Strategic Leadership',s:['a1','d-start','d-dec','d-q','opmodel','raci','outlook','d-next','mnotes','jd','ask']},
- {n:2,k:'Advancement Strategy and Execution',s:['a2','priorities','ddr','d-gap','d-traj','roi-plan','case','radar','realfund','partners-x','gov','yearend','readiness','wheel']},
- {n:3,k:'Constituent Engagement',s:['a3','cases','portfolio','segments','geo','intl','stew','comms','briefs','board']},
- {n:4,k:'Data, Systems, and Operational Architecture',s:['a4','dataarch','signals','d-ai','models','privacy','risk','access','reports','jdcov','scale']},
- {n:5,k:'Team Leadership',s:['a5','days','team-room','helper','flows','team','talent','sops']}];
+ {n:1,sk:'Leadership',k:'Institutional and Strategic Leadership',s:['a1','d-start','d-dec','d-q','opmodel','raci','outlook','d-next','mnotes','jd','ask']},
+ {n:2,sk:'Strategy',k:'Advancement Strategy and Execution',s:['a2','priorities','ddr','d-gap','d-traj','roi-plan','case','radar','realfund','partners-x','gov','yearend','readiness','wheel']},
+ {n:3,sk:'Engagement',k:'Constituent Engagement',s:['a3','cases','portfolio','segments','geo','intl','stew','comms','briefs','board']},
+ {n:4,sk:'Data & systems',k:'Data, Systems, and Operational Architecture',s:['a4','dataarch','signals','d-ai','models','privacy','risk','access','reports','jdcov','scale']},
+ {n:5,sk:'Team',k:'Team Leadership',s:['a5','days','team-room','helper','flows','team','talent','sops']}];
 const SECAREA={};NAVA.forEach(a=>a.s.forEach(id=>SECAREA[id]=a.n));SECAREA['role-map']=0;
 let CURAREA=0;
 function secInfo(id){for(const v of VIEWS){const s=v.secs.find(x=>x[0]==id);if(s)return {v,s}}return null}
 function navAreasHtml(){return NAVA.map(a=>{const by={};a.s.forEach(id=>{const x=secInfo(id);if(x)(by[x.v.id]=by[x.v.id]||{v:x.v,l:[]}).l.push(x.s)});
- return `<div class="vt va"><button type="button" class="areab" data-go="a${a.n}" aria-current="${CURAREA==a.n}"><span class="gn">${a.n}</span><span class="al">${esc(a.k)}</span> ▾</button><div class="dd"><div class="box gbox"><div class="ddh"><span class="gn">${a.n}</span>${esc(a.k)}</div><button type="button" data-go="a${a.n}">The posting’s words, and how I would do each<small>${esc(secInfo('a'+a.n).s[2])}</small></button>${Object.values(by).map(g=>{const items=g.l.filter(s=>s[0]!='a'+a.n);return items.length?`<div class="ddv">${esc(g.v.label)}</div>${items.map(s=>`<button type="button" data-go="${s[0]}">${esc(s[1])}<small>${esc(s[2])}</small></button>`).join('')}`:''}).join('')}<button type="button" class="ddall" data-go="role-map">All 24 responsibilities on one page</button></div></div></div>`}).join('')
+ return `<div class="vt va"><button type="button" class="areab" title="${esc(a.k)}" data-go="a${a.n}" aria-current="${CURAREA==a.n}"><span class="gn">${a.n}</span><span class="al">${esc(a.sk||a.k)}</span> ▾</button><div class="dd"><div class="box gbox"><div class="ddh"><span class="gn">${a.n}</span>${esc(a.k)}</div><button type="button" data-go="a${a.n}">The posting’s words, and how I would do each<small>${esc(secInfo('a'+a.n).s[2])}</small></button>${Object.values(by).map(g=>{const items=g.l.filter(s=>s[0]!='a'+a.n);return items.length?`<div class="ddv">${esc(g.v.label)}</div>${items.map(s=>`<button type="button" data-go="${s[0]}">${esc(s[1])}<small>${esc(s[2])}</small></button>`).join('')}`:''}).join('')}<button type="button" class="ddall" data-go="role-map">All 24 responsibilities on one page</button></div></div></div>`}).join('')
  +`<div class="vt vu"><button type="button" class="utilb" aria-haspopup="true" aria-expanded="false">By audience ▾</button><div class="dd ddr8"><div class="box gbox"><div class="ddh">The same work, by audience</div>${VIEWS.map(v=>`<button type="button" data-view="${v.id}" aria-current="${CUR==v.id}">${esc(v.label)}<small>${v.secs.length} sections</small></button>`).join('')}</div></div></div>`}
 function areaMark(){const nv=$('nav.views'),y=(nv&&getComputedStyle(nv).position=='sticky'?nv.offsetHeight:0)+40;let cur=0;const V=VIEWS.find(v=>v.id==CUR);if(!V)return;V.secs.forEach(s=>{const el=document.getElementById(s[0]);if(el&&el.getBoundingClientRect().top<=y)cur=SECAREA[s[0]]||cur});if(!cur){const f=V.secs.find(s=>SECAREA[s[0]]);cur=f?SECAREA[f[0]]:0}
  if(cur!=CURAREA){CURAREA=cur}$$('#nav .areab').forEach(b=>b.setAttribute('aria-current',String(b.dataset.go=='a'+CURAREA)))}
@@ -3387,7 +3442,7 @@ const GROUPS={
 const SGRP={};
 VIEWS.forEach(v=>{const G=GROUPS[v.id];if(!G)return;const by=Object.fromEntries(v.secs.map(s=>[s[0],s]));const out=[];G.forEach((g,gi)=>g[1].forEach(id=>{if(by[id]){out.push(by[id]);SGRP[id]=[gi,g[0]];delete by[id]}}));Object.values(by).forEach(s=>{out.push(s);SGRP[s[0]]=[G.length-1,G[G.length-1][0]]});v.secs=out});
 function grpOf(v){return (GROUPS[v.id]||[['Sections',v.secs.map(s=>s[0])]]).map((g,gi)=>[gi,g[0],v.secs.filter(s=>SGRP[s[0]]&&SGRP[s[0]][0]==gi)])}
-function nav(){$('#nav').innerHTML=navAreasHtml()+`<span class="navsp"></span><button class="prbtn" type="button" id="printall">Print</button><button class="idxbtn" type="button" id="idxb">☰ Full index</button>`;
+function nav(){$('#nav').innerHTML=navAreasHtml()+`<button class="idxbtn navidx" type="button" id="idxb2" title="Full index">☰ Index</button>`;$('#topr').innerHTML=`<button class="prbtn" type="button" id="printall"><span aria-hidden="true">⎙</span> Print</button><button class="idxbtn" type="button" id="idxb">☰ Full index</button>`;
  const stale=CASES.filter(c=>c.last>30).length;
  $('#pulse').innerHTML=`<div class="wrap">${[['Raised to date',M(D.ytd),'cum'],['Baseline middle forecast',M(D.fc),'fan'],['Baseline odds of $42M',pct(D.pGoal),'hist'],['Both goals, levers set now',pct(wifOdds(WIF.on()).both),'both','pboth','$42M and a 44% diversified share'],['Diversified share, baseline',pct(D.dv),'div'],['Top-10 donor share','54%','lorenz'],['Cases past 30 days',stale+' of '+CASES.length,'cases']].map(p=>`<button type="button" data-${p[2]=='cases'?'go':'ch'}="${p[2]}"${p[3]?` class="pkey" title="${p[4]}"`:''}><small>${p[0]}</small><b${p[3]?` id="${p[3]}"`:''}>${p[1]}</b></button>`).join('')}</div>`;wire($('#pulse'));
  const V=VIEWS.find(v=>v.id==CUR);
@@ -3396,7 +3451,7 @@ function nav(){$('#nav').innerHTML=navAreasHtml()+`<span class="navsp"></span><b
  $$('#subnav .sgb').forEach(b=>b.onclick=e=>{e.stopPropagation();const open=b.getAttribute('aria-expanded')=='true';$$('#subnav .sgb').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded',String(!open))});
  $$('#subnav .sgp [data-go]').forEach(x=>x.addEventListener('click',()=>$$('#subnav .sgb').forEach(y=>y.setAttribute('aria-expanded','false'))));
  sgMark();setTimeout(areaMark,0);
- $('#idxb').onclick=openIndex;$('#printall').onclick=()=>window.print();wire($('#nav'))}
+ $('#idxb').onclick=openIndex;$('#idxb2').onclick=openIndex;$('#printall').onclick=()=>window.print();wire($('#nav'))}
 /* put sections in priority order, add a band at the start of each group, number them in order */
 function orderMain(view){const m=$('#main'),V=VIEWS.find(v=>v.id==view);if(!V)return;const secs=V.secs.map(s=>document.getElementById(s[0])).filter(Boolean);let last=-1,n=0;
  secs.forEach(el=>{const g=SGRP[el.id];if(g&&g[0]!=last){const b=document.createElement('div');b.className='grpband';b.innerHTML=`<div class="wrap"><span class="gn">${g[0]+1}</span><b>${esc(g[1])}</b><span class="gl">${esc(V.secs.filter(s=>SGRP[s[0]]&&SGRP[s[0]][0]==g[0]).map(s=>s[1]).join(' · '))}</span></div>`;m.appendChild(b);last=g[0]}m.appendChild(el);const nu=el.querySelector(':scope > .wrap .num');if(nu)nu.textContent=String(++n).padStart(2,'0')})}
@@ -3443,6 +3498,25 @@ NAVA[1].s.splice(NAVA[1].s.indexOf('d-gap')+1,0,'d-pkg','d-case');SECAREA['d-pkg
 {const _N=nav;nav=function(){_N.apply(this,arguments);$$('#subnav .sgp [data-go]').forEach(x=>{const el=document.getElementById(x.dataset.go),n=el&&el.querySelector(':scope > .wrap .num');if(n&&!x.querySelector('.snum'))x.insertAdjacentHTML('afterbegin',`<span class="snum">${n.textContent}</span>`)})}}
 QUEST.forEach(q=>{if(q.a&&q.a.includes('__RECDVP__'))q.a=q.a.replace('__RECDVP__',pct(SCN[0].m.dvP))});
 document.addEventListener('click',e=>{const b=e.target.closest('#d-case [data-scn]');if(!b)return;setTimeout(()=>{const m=$('#dcmsg'),o=WIF.on(),r=wifOdds(o),ids=WIF.lev.filter((_,i)=>o[i]).map(l=>l.id),d=ids.reduce((a,id)=>a+(LCOST[id]||[0,0])[1],0);if(m)m.innerHTML=`Levers set: <b>${pct(r.p)}</b> reach $42M, ${d} of ${CAP.days} staff days. <button class="lnk" type="button" data-go="d-gap">See them in §03</button>`;if(m)wire(m)},60)});
+/* when the page header scrolls away, a small Index button appears in the sticky row */
+(()=>{const h=document.querySelector('header.top'),nv=document.querySelector('nav.views');if(!h||!nv||!('IntersectionObserver' in window))return;new IntersectionObserver(es=>es.forEach(e=>nv.classList.toggle('past',!e.isIntersecting)),{threshold:0}).observe(h)})();
+
+/* ============ frame: start row, navy opening, due chip, floating pager ============ */
+{const _R=RENDER.dean;RENDER.dean=()=>{const t=document.createElement('template');t.innerHTML=_R();const s=t.content.getElementById('d-start');if(!s)return t.innerHTML;const w=s.querySelector(':scope > .wrap');const eb=w&&w.querySelector(':scope > .eyebrow'),h=w&&w.querySelector(':scope > .herothesis'),n=w&&w.querySelector(':scope > .heroN');
+ if(eb&&h&&n){const box=document.createElement('div');box.className='herob';eb.textContent='Advancement Strategy Hub · Dean’s view';eb.before(box);box.append(eb,h,n);box.insertAdjacentHTML('beforeend','<p class="herosub">A working prototype of the operating system I would build in my first quarter as Chief of Advancement.</p>')}
+ return t.innerHTML}}
+const SROW={dean:'Dean’s view',role:'This role',partners:'Partners',team:'Team',reports:'Reports & messages'};
+function srowHtml(){return VIEWS.map(v=>`<button type="button" data-view="${v.id}" title="${esc(v.label)}" aria-current="${CUR==v.id}">${esc(SROW[v.id]||v.label)}</button>`).join('')}
+{const _N=nav;nav=function(){_N.apply(this,arguments);const r=$('#srow');if(r){r.innerHTML=srowHtml();$$('[data-view]',r).forEach(b=>b.onclick=()=>show(b.dataset.view))}}}
+(()=>{const d=$('#mhdue');if(!d)return;const end=etMs(2027,5,30),n=Math.round((end-SNAP)/864e5);d.innerHTML=`FY27 closes June 30 · <b>${n} days</b>`})();
+/* floating pager: n of N sections in this view, previous and next */
+(()=>{const pg=document.createElement('div');pg.className='pager';pg.setAttribute('role','navigation');pg.setAttribute('aria-label','Previous and next section');
+ pg.innerHTML='<button type="button" class="pp" aria-label="Previous section">←</button><div class="pt"><small id="pgn"></small><b id="pgt"></b></div><button type="button" class="pn" aria-label="Next section">→</button>';document.body.appendChild(pg);
+ const secs=()=>$$('#main > section.sec').filter(s=>s.offsetParent!==null);
+ const title=s=>{const v=VIEWS.find(v=>v.id==CUR),e=v&&v.secs.find(x=>x[0]==s.id);if(e)return e[1];const h=s.querySelector('h2');return h?h.textContent.trim():s.id};const num=s=>{const n=s.querySelector(':scope > .wrap .num');return n?n.textContent:''};
+ let cur=0;const upd=()=>{const l=secs();if(!l.length){pg.hidden=true;return}pg.hidden=false;let i=0;l.forEach((s,k)=>{if(s.getBoundingClientRect().top<=180)i=k});cur=i;const tot=l.filter(num).length,nn=num(l[i]);$('#pgn').textContent=nn?`Section ${nn} of ${String(tot).padStart(2,'0')}`:'Opening';$('#pgt').textContent=title(l[i]);pg.querySelector('.pp').disabled=i==0;pg.querySelector('.pn').disabled=i==l.length-1};
+ pg.querySelector('.pp').onclick=()=>{const l=secs();if(cur>0)go(l[cur-1].id)};pg.querySelector('.pn').onclick=()=>{const l=secs();if(cur<l.length-1)go(l[cur+1].id)};
+ let t;window.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(upd,80)},{passive:true});new MutationObserver(()=>{clearTimeout(t);t=setTimeout(upd,120)}).observe($('#main'),{childList:true});setTimeout(upd,300);window.__pgUpd=upd})();
 
 /* ============ roles, state ============ */
 const ROLES=['Dean','Chief of Advancement','Executive Director','Director of Foundation Relations','Director of Development','Associate Director, Annual Fund','Chief Communications & Engagement Officer','Advancement data and operations'];
