@@ -650,9 +650,18 @@ nav.views>#nav{background:var(--hnavy);max-width:none;padding:6px max(20px,calc(
 .ver.vfull p{margin:0 0 6px;line-height:1.5}
 .ver.vfull h4{margin:2px 0 0}
 .bx3{margin-top:12px}.bx3 h4{margin:0 0 6px;color:var(--navy);font-size:.92rem}.bx3 ul{margin:0;padding-left:18px;font-size:.9rem;line-height:1.45}
-.letter-doc .vp{position:relative;padding-left:34px;margin:0 0 10px;line-height:1.55}
-.letter-doc .vm{position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:#e8edf3;color:var(--navy);font-weight:700;font-size:.74rem;display:grid;place-items:center;cursor:help}
-@media print{.letter-doc .vm{display:none}.letter-doc .vp{padding-left:0}}
+.letter-doc p{line-height:1.6}
+.letter-doc .vs{border-radius:3px;cursor:help;transition:background .15s,box-shadow .15s}
+.letter-doc .vs:hover,.letter-doc .vs:focus,.letter-doc .vs.on{background:#f7efe1;box-shadow:0 0 0 2px #f7efe1;outline:none}
+.letter-doc .vs:focus-visible{box-shadow:0 0 0 2px #e9c46a}
+.vhint{font-size:.82rem;color:#5b6675;font-style:italic;margin:0 0 6px}
+#vtip{position:fixed;z-index:9999;background:#fff;border:1px solid #d8dfeb;border-top:3px solid var(--navy,#13243b);border-radius:10px;box-shadow:0 8px 24px rgba(19,36,59,.18);padding:10px 12px;font-size:.86rem;line-height:1.45;opacity:0;pointer-events:none;transition:opacity .15s}
+#vtip.on{opacity:1}
+#vtip .vt-h{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--navy,#13243b)}
+#vtip .vt-h b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--crim,#a51c30);color:#fff;font-size:.8rem}
+#vtip .vt-q{font-style:italic;color:#5b6675;margin:4px 0 6px}
+#vtip .vt-w b{color:var(--navy,#13243b)}
+@media print{.vhint,#vtip{display:none}.letter-doc .vs{background:none!important;box-shadow:none!important}}
 </style>
 </head>
 <body>
@@ -3719,10 +3728,41 @@ const VBODY={
   S:'<b>If it proceeds.</b> An annual research report, not a product report; recognition limited to a sponsor line; a review at one year.'}}};
 const vtxt=h=>String(h).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
 const vexc=h=>{const w=vtxt(h).split(' ');return w.length>16?w.slice(0,16).join(' ')+'…':w.join(' ')};
+/* how each letter is laid out as a real letter: which VERITAS parts share a paragraph */
+const VGRP={'c-thanks':'VE|RI|TAS','c-cover':'VE|RI|TAS','c-impact':'VER|IT|AS','c-friend':'VE|RI|TAS','c-gt':'VER|IT|AS','c-yed':'VER|IT|AS','c-endow':'VER|IT|AS','c-recur':'VER|ITA|S','c-follow':'VE|RIT|AS','c-internal':'VE|RI|TAS','c-midyear':'VE|RI|TAS','c-dd':'VE|RI|TAS'};
+/* why each sentence is written the way it is (shown on hover, never on the page) */
+const VWHY={
+ 'c-thanks':{V:'Opens with their board’s own priority, so the letter starts from what they care about, not from our needs.',E:'Names the shared history in dates, which shows the relationship is remembered, not reconstructed.',R:'One concrete result, in bold, is easier to repeat to a board than a list.',I:'Points to the proposal already in their hands. A thank-you letter makes no new ask.',T:'A promise about honest reporting builds trust before the board vote.',A:'One next step, with a date, so nothing waits on them to follow up.',S:'Tells them when they will hear from us again, so the relationship has a rhythm.'},
+ 'c-cover':{V:'The first line ties the proposal to the priority their board set through 2030.',E:'Grounds the request in their earlier grants and the visit their team saw.',R:'Results come before the ask, and the page numbers make them easy to find.',I:'Amount, purpose and term in one sentence, in bold, so the request is never vague.',T:'Says who checked the budget and who measures outcomes.',A:'Invites questions before the board meets, with the faculty lead available.',S:'Commits to a reporting calendar before the money is given.'},
+ 'c-impact':{V:'Starts with thanks and with the children the work serves.',E:'Places this report in the line of earlier ones, which shows continuity.',R:'Three results they can quote, with the teachers’ own stories attached.',I:'Answers the question every funder has: was the money spent as intended?',T:'Names who confirmed the figures and that Finance reconciled them.',A:'Offers a visit rather than asking for anything.',S:'States the next report date and promises news sooner if something changes.'},
+ 'c-friend':{V:'Thanks them as teachers first, which is why they give.',E:'Recalls their first gift and the October visit, so the history feels personal.',R:'A single fellow’s choice to stay speaks louder than a number.',I:'Keeps the door open for a larger conversation without making an ask.',T:'Shows respect for the fellows’ privacy, which these donors value.',A:'One concrete next touch: the film, in January.',S:'An invitation to the showcase keeps them close to the fellows each year.'},
+ 'c-gt':{V:'Says plainly what the gift does for students.',E:'Places their gift among 1,240 others, so they feel part of a community.',R:'The match result makes the day’s outcome tangible.',I:'A gentle invitation to give monthly, never a demand.',T:'The receipt and the fund confirm the gift went where they asked.',A:'Sets up the next contact: students in January.',S:'Promises a spring report on what this year’s gifts made possible.'},
+ 'c-yed':{V:'Opens with the student a gift helps, before any ask.',E:'Recalls their last gift, which is the strongest reason to give again.',R:'One fact about aid shows the need is real.',I:'The ask comes with the deadline that matters for their taxes.',T:'Three ways to give, each with a receipt, so it is easy and correct.',A:'Offers a personal answer to any question.',S:'Thanks them whatever they decide, and promises a spring report.'},
+ 'c-endow':{V:'Reminds them why the family created the fund.',E:'Connects the fund’s history to this year’s fellows.',R:'Where the four fellows are now is the real return on the gift.',I:'States the fund value and payout exactly, as endowment donors expect.',T:'The report is prepared with Finance, so the figures can be trusted.',A:'A warm invitation to meet the fellows in April.',S:'Sets the yearly rhythm of reports and letters from the fellows.'},
+ 'c-recur':{V:'Thanks a first-time donor for what their gift does.',E:'They gave with 1,240 others, many of them first-time donors too.',R:'Explains why monthly giving helps students all year.',I:'A gift of any size, with a link, keeps the ask light.',T:'They can change or stop it any time, so there is no risk.',A:'One minute, one link: the step is small on purpose.',S:'Tells monthly donors what they will hear and when.'},
+ 'c-follow':{V:'Names the hope both sides share, from the meeting itself.',E:'Repeats back what we heard, in their words, so they know we listened.',R:'Sends what was promised, which builds trust.',I:'A concept note with a budget range invites feedback, not a decision.',T:'Says who confirms every figure.',A:'Holds a date for the next call.',S:'Keeps them informed between now and then.'}};
+const VWHYM={V:'Leads with why it matters, so the reader knows the stakes first.',E:'Background in one line, so no one has to look it up.',R:'The numbers, with the range, not a single point.',I:'Decisions and asks, each with a date.',T:'Where every figure comes from and how it was checked.',A:'The one action needed, with a deadline.',S:'When the reader will hear next.'};
 const ORIGB={};
 Object.entries(VBODY).forEach(([id,b])=>{const c=COMMS.find(x=>x.id==id);if(!c)return;c.vb=b;ORIGB[id]=c.body;
- c.body=(b.memo?'':`<p>${b.s}</p>`)+VL.map(L=>`<p class="vp" data-v="${L}"><span class="vm" title="${VERITAS.find(r=>r[0]==L)[1]}: ${esc(VQ[L])}" aria-hidden="true">${L}</span>${b.p[L]}</p>`).join('')+(b.memo?'':`<p>${b.c}</p>`);
+ const sp=L=>{const r=VERITAS.find(x=>x[0]==L);return `<span class="vs" tabindex="0" data-v="${L}" data-vid="${id}" aria-label="${r[1]}: ${esc(VQ[L])}">${b.p[L]}</span>`};
+ c.body=(b.memo?'':`<p>${b.s}</p>`)+(VGRP[id]||'VERITAS').split('|').map(g=>`<p>${g.split('').map(sp).join(' ')}</p>`).join('')+(b.memo?'':`<p>${b.c}</p>`);
  const v=VER[id]=VER[id]||{};mark(v,'_o',Object.assign({},v));VL.forEach(L=>addTo(v,L,`The ${b.memo?'memo':'letter'} says: “${vexc(b.p[L])}”`))});
+/* the letter reads as a letter; hovering or tapping a sentence shows which VERITAS question it answers and why */
+{const _ch=commHtml;commHtml=function(id){return _ch(id).replace('<div class="letter-doc">','<p class="vhint">Hover over or tap any sentence to see which VERITAS question it answers.</p><div class="letter-doc">')}}
+(function(){let tip=null,cur=null;const mk=()=>{tip=document.createElement('div');tip.id='vtip';tip.setAttribute('role','tooltip');document.body.appendChild(tip)};
+ const show=el=>{if(!tip)mk();cur=el;const L=el.dataset.v,id=el.dataset.vid,r=VERITAS.find(x=>x[0]==L),why=(VWHY[id]||VWHYM)[L]||VWHYM[L];
+  tip.innerHTML=`<div class="vt-h"><b>${L}</b><span>${r[1]}</span></div><div class="vt-q">${esc(VQ[L])}</div><div class="vt-w"><b>Why it is written this way.</b> ${esc(why)}</div>`;
+  tip.classList.add('on');const b=el.getBoundingClientRect(),w=Math.min(320,innerWidth-16);tip.style.width=w+'px';
+  let x=Math.min(Math.max(8,b.left),innerWidth-w-8),y=b.bottom+8;tip.style.left=x+'px';tip.style.top=y+'px';
+  const h=tip.offsetHeight;if(y+h>innerHeight-8)tip.style.top=Math.max(8,b.top-h-8)+'px';
+  $$('.vs.on').forEach(s=>s.classList.remove('on'));el.classList.add('on')};
+ const hide=()=>{if(tip)tip.classList.remove('on');$$('.vs.on').forEach(s=>s.classList.remove('on'));cur=null};
+ document.addEventListener('mouseover',e=>{const s=e.target.closest&&e.target.closest('.vs');if(s&&s!==cur)show(s);else if(!s&&cur&&!(e.target.closest&&e.target.closest('#vtip')))hide()});
+ document.addEventListener('focusin',e=>{const s=e.target.closest&&e.target.closest('.vs');if(s)show(s)});
+ document.addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('.vs'))hide()});
+ document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('.vs');if(s){e.stopPropagation();cur===s?hide():show(s)}},true);
+ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&cur){hide();e.stopPropagation()}},true);
+ addEventListener('scroll',hide,true)})();
 /* SMARTER keeps the short plan line; VERITAS carries the letter’s own words */
 commKeys=function(c){const v=VER[c.id]||{},o=v._o||v;return keysHtml({sm:[`${c.k}: ${o.A||''}`,`Release checks passed (${c.gate.length}); replies, gifts or meetings tracked on the record`,`Written by ${c.from}; ${c.ai?'AI assist draft, reviewed by a person':'written by a person'}`,o.V,o.A,'Response compared with the last version sent to this audience.','Next version tested against this one.'],ver:v,verT:'VERITAS behind this draft',sop:sopFor(c.k,'stew')})};
 
