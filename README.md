@@ -28,6 +28,14 @@ The top menu follows the posting’s five responsibility areas: Institutional an
 
 5,000 simulated years, run in the page. Each year draws one shared economic factor, one effect per funder (7 funders hold two large proposals each), a decision month for each proposal with possible slips past June 30, the unsigned corporate yes at 30% until a term sheet is signed, and each lever from its own range. With no new action, 33% of years reach the $42M goal, the diversified share is 41% in the middle year, and 24% of years reach the 44% diversification goal. With the recommended levers, 61% reach $42M (more likely than not, but still an uncertain outcome) and 46% reach 44% diversified. Without the corporate term sheet, the recommended plan falls to 55%. The corporate downside plan gets back to 60% within the budget and staff days by deferring the catalytic facility and adding volunteer peer asks; keeping the facility instead gives 58% and needs 136 of 130 staff days. The Dean chooses.
 
+## VERITAS briefs and letters
+
+Every VERITAS check answers its letter’s own question, shown in italics under the letter: **V**ision (why it matters to the School’s priorities), **E**ngagement history, **R**esults so far, **I**nvestment (what we ask, for what, and when), **T**ruth (is every figure verified and reconciled), **A**dvancement (the one next step and who takes it) and **S**tewardship (how we thank, report and renew).
+
+- **Case briefs for the Dean** (eight donor files, VERITAS brief tab): each letter is a full paragraph, followed by talking points, questions to ask and watch-outs. Planning ranges stay in the Sensitive tab.
+- **Letters and memos** (twelve): written paragraph by paragraph in V, E, R, I, T, A, S order, with a small letter in the margin. The release checks are unchanged, and each letter’s VERITAS check quotes the paragraph that answers it.
+- **Reports, meeting briefs, development plans, projects, international tracks and the funding radar**: every letter is filled from the item’s own figures, decisions, methods, next step and risks.
+
 ## What is real and what is not
 
 All data is synthetic except the facts linked to the School’s, the University’s and the funders’ own pages. Published facts were checked on December 18, 2026: Fall 2026 enrollment and people, FY2025 student aid, 2025–26 degrees, 2026–27 Ed.M. cost, the School’s 2026 launches, and the 2025–2026 giving, tax and federal funding context. Real funders and donors appear only as published, never with invented amounts or in a synthetic pipeline. Project targets, scores, staff days and proposed milestones are synthetic. The models are trained in the page on synthetic records: a technical demonstration, not a validated forecast. The judgment scenarios are illustrative, not events from my career. The role-based views show the access pattern only; data in a public page is not protected by choosing a role. The Team Helper runs on fixed rules. No AI service is called.

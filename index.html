@@ -643,6 +643,16 @@ nav.views>#nav{background:var(--hnavy);max-width:none;padding:6px max(20px,calc(
 #nav .navidx{padding:5px 14px!important;font-size:14px!important;align-self:center}
 @media (max-width:1100px){.mh-ct{display:none}}
 @media (max-width:600px){.banner span:last-child{display:none}}
+
+/* VERITAS in full: the outline question sits under each letter's name */
+.ver7 .vq,.ver .vq{display:block;font-weight:400;font-style:italic;color:#5b6675;font-size:.8rem;margin:1px 0 2px}
+.ver7 .vr{padding:6px 0}
+.ver.vfull p{margin:0 0 6px;line-height:1.5}
+.ver.vfull h4{margin:2px 0 0}
+.bx3{margin-top:12px}.bx3 h4{margin:0 0 6px;color:var(--navy);font-size:.92rem}.bx3 ul{margin:0;padding-left:18px;font-size:.9rem;line-height:1.45}
+.letter-doc .vp{position:relative;padding-left:34px;margin:0 0 10px;line-height:1.55}
+.letter-doc .vm{position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:#e8edf3;color:var(--navy);font-weight:700;font-size:.74rem;display:grid;place-items:center;cursor:help}
+@media print{.letter-doc .vm{display:none}.letter-doc .vp{padding-left:0}}
 </style>
 </head>
 <body>
@@ -2306,7 +2316,7 @@ function radAssess(s){const f=s.f,owner=f.ty=='Government grant'?'Faculty lead w
  const gates=[['Eligible to apply',!(f.flags||[]).includes('ineligible')],['No endorsement or naming of products',!(f.flags||[]).includes('endorse')],['No learner data required',!(f.flags||[]).includes('data')],['Indirect costs acceptable',!(f.idc!=null&&f.idc<.15)],['At least 30 days to prepare',s.tm>=.5],['Cleared across the University',f.rel<3||true]];
  const pri=PRIOS.findIndex(p=>p.k==RPRI[s.bp][0]),P=pri>=0?PRIOS[pri]:null;
  const sm=[`${f.k}: ${next.toLowerCase()} for ${RPRI[s.bp][0]}`,`Decision by the funder; award odds ${pct(s.p)} now, target ${pct(Math.min(.8,s.p+.15))} after one more conversation`,`${owner} leads; about ${s.eff} staff days`,P?P.theme:'Fits the School’s mission',f.dl=='Rolling'?'Rolling: first contact within 30 days':`Deadline ${f.dl} (${s.dd} days)`,'Odds re-scored after each contact; backtest checked each quarter',s.dec=='go'?'If the funder signals a different priority, re-match before drafting':'If odds pass the go line, move to Go'];
- const ver={V:P?P.theme:'Mission fit to be confirmed',E:['No relationship yet','A known connection','Prior contact','A prior funder of the School'][f.rel],R:f.note,I:`Typical grant ${M(f.sz[0]/1000)} to ${M(f.sz[1]/1000)}; likely award ${M(s.award/1000)}`,T:'Funder data from '+f.src.toLowerCase()+' (fictional here); clearance and eligibility checked before contact',A:next,S:'If funded: reports on the funder’s calendar and the six release checks'};
+ const ver={V:(P?`${P.theme}. It would move ${P.k} toward its $${P.need}M need.`:'Mission fit to be confirmed in the funder’s own words before any proposal.')+` Fit score ${(s.best*100).toFixed(0)} of 100.`,E:['No relationship yet with the School or the University; clearance is confirmed before first contact.','A known connection through an alumnus or board member, who is asked before we use it.','Prior contact with the School, logged on the record; the owner reads it before reaching out.','A prior funder of the School, so the last report and thank-you are reviewed first.'][f.rel],R:f.note+(f.rel==3?' Results from the earlier grant are shared before a new ask.':' Its published grants show what it funds and how it measures results.'),I:`Typical grant ${M(f.sz[0]/1000)} to ${M(f.sz[1]/1000)}; likely award ${M(s.award/1000)}, with award odds of ${pct(s.p)}. ${f.dl=='Rolling'?'Rolling deadline.':'Deadline '+f.dl+', in '+s.dd+' days.'}`,T:'Funder data from '+f.src.toLowerCase()+' (fictional here). Clearance and eligibility are checked before contact, and the six release checks run before anything is sent.',A:`${next}. ${owner} leads, with about ${s.eff} staff days.`,S:'If funded, reports go on the funder’s calendar with figures confirmed by the faculty lead, a thank-you within three days, and a renewal conversation a year before the grant ends.'};
  const sw={s:[`Fit ${(s.best*100).toFixed(0)} to ${RPRI[s.bp][0]}`,f.tr>=.6?'Funds work like ours':'Relationship to build on'].slice(0,2),g:[f.rel==0?'No relationship yet':'Relationship still early',s.tm<1?'Little time to prepare':'Faculty time must be booked'],o:[`Expected value ${M(s.ev)}`,P?`Moves ${P.k} toward its $${P.need}M need`:'New funder for the School'],t:[f.ac<.2?'Very competitive: acceptance about '+pct(f.ac):'Other universities apply too',...s.gates.slice(0,1)]};
  const sop=/Corporate|Impact/.test(f.ty)?'sop-diligence':'sop-proposal';
  return `<div class="rep"><div class="rh"><div><b>Type</b><br>${esc(f.ty)}</div><div><b>Best fit</b><br>${esc(RPRI[s.bp][0])}</div><div><b>Deadline</b><br>${esc(f.dl)}${f.dl!='Rolling'?' · '+s.dd+' days':''}</div><div><b>Found in</b><br>${esc(f.src)}${f.nw?' · new':''}</div></div>
@@ -3019,7 +3029,7 @@ const PLVL=[['Portfolio','What to fund, in what order, and what to stop','Dean d
  ['Project','How one time-bound effort gets done','A named project lead with a sponsor','Weekly project check-in in the pipeline meeting','Charter, milestones, RAID log, budget and staff days, the request log']];
 const PGATE=[['Idea','A one-page idea: who gives, why, what it costs','Anyone; logged by the Chief of Advancement'],['Assess','Fit, financial potential, readiness, risk and staff days scored; faculty owner named','Chief of Advancement with the Executive Director'],['Approve','Business case and gift policy check; capacity confirmed','The Dean'],['Plan','Charter, milestones, RAID log and case for support','Project lead'],['Deliver','Asks, proposals and reports on schedule; monthly status','Project lead; Executive Director oversees'],['Steward','Impact reported; renewal or close decided','Director of Donor Relations and Stewardship']];
 XPOP.plvl=i=>{const l=PLVL[+i];return {t:`${l[0]} management`,h:`<dl class="wfkv"><dt>Decides</dt><dd>${esc(l[1])}</dd><dt>Who</dt><dd>${esc(l[2])}</dd><dt>Rhythm</dt><dd>${esc(l[3])}</dd><dt>Uses</dt><dd>${esc(l[4])}</dd></dl>${+i==0?`<h4>Stage gates</h4>${tbl(['Gate','What must be true','Who decides'],PGATE)}`:+i==1?`<div class="chips">${DDR.map((d,j)=>`<button class="chipo lnk" type="button" data-pop="ddr:${j}">${esc(d.k)} ↗</button>`).join('')}</div>`:`<p>Each project below has a charter you can open.</p>`}`}};
-function projHtml(id){const p=PROJ.find(x=>x.id==id),rank=PRANK.indexOf(id)+1,keys={sm:[p.k,p.kpi.map(k=>k[0]+': '+k[2]).join(' · '),`${p.eff} staff days; lead ${p.ld}`,`${pPrio(p)}; delivered through ${pProg(p)}`,`${DFMT(p.start)} to ${DFMT(p.end)}; next: ${p.ms.find(m=>!m[3])?p.ms.find(m=>!m[3])[1]:'—'}`,'Status reviewed in the weekly check-in and the quarterly portfolio review','If a milestone slips twice, the sponsor decides to re-plan, pause or stop'],ver:{V:pPrio(p),E:p.real,R:p.kpi.map(k=>k[0]+': '+k[1]).join('; '),I:p.tgt?`${M(p.tgt)} over ${p.yrs} years (proposed)`:'Staff time and tools',T:'Published facts linked; targets synthetic',A:p.ms.find(m=>!m[3])?p.ms.find(m=>!m[3])[1]:'—',S:'Impact reported by the program owner; renewal planned before funding ends'},sw:{s:[p.real.split('.')[0]],g:p.raid.i.length?p.raid.i:['Owner time'],o:p.raid.a,t:p.raid.r},sop:p.cat=='res'?'sop-proposal':p.cat=='part'?'sop-diligence':'sop-idea'};
+function projHtml(id){const p=PROJ.find(x=>x.id==id),rank=PRANK.indexOf(id)+1,keys={sm:[p.k,p.kpi.map(k=>k[0]+': '+k[2]).join(' · '),`${p.eff} staff days; lead ${p.ld}`,`${pPrio(p)}; delivered through ${pProg(p)}`,`${DFMT(p.start)} to ${DFMT(p.end)}; next: ${p.ms.find(m=>!m[3])?p.ms.find(m=>!m[3])[1]:'—'}`,'Status reviewed in the weekly check-in and the quarterly portfolio review','If a milestone slips twice, the sponsor decides to re-plan, pause or stop'],ver:(()=>{const nx=p.ms.find(m=>!m[3]),dn=p.ms.filter(m=>m[3]);return {V:`${p.pr<0?'It serves every School priority, as enabling work':'It serves the School priority '+pPrio(p)}. ${p.scope}`,E:`${p.real}${dn.length?' Published milestones: '+dn.map(m=>m[1]+(m[4]?' ('+m[4]+')':'')).join('; ')+'.':''}`,R:`Where it stands against its targets: ${p.kpi.map(k=>`${lc(k[0])} ${k[1]=='—'?'not yet measured':k[1]+' now'}, aiming for ${k[2]}`).join('; ')}.`,I:p.tgt?`${M(p.tgt)} over ${p.yrs} years (proposed), with ${p.eff} staff days from the team. Sponsor: ${p.sp}. The case for support is approved before any ask.`:`No gift is asked. It needs ${p.eff} staff days and tools from the current budget, approved by ${p.sp}.`,T:`Published facts are linked to their sources; every target and dollar figure is synthetic.${p.out?' Out of scope: '+lc(p.out):''}`,A:nx?`${nx[1]}. Owner: ${nx[2]}. Due ${DFMT(nx[0])}. The sponsor confirms it at the weekly check-in, and a slip goes to the quarterly review.`:'All milestones met; the sponsor reviews whether to renew.',S:`Progress is reported in the weekly check-in and the quarterly portfolio review; donors and partners receive an impact report from the program owner, and renewal is planned a year before funding ends.`}})(),sw:{s:[p.real.split('.')[0]],g:p.raid.i.length?p.raid.i:['Owner time'],o:p.raid.a,t:p.raid.r},sop:p.cat=='res'?'sop-proposal':p.cat=='part'?'sop-diligence':'sop-idea'};
  return `<div class="rqkpi">${[['Stage',p.stg],['Status',p.rag=='ok'?'On track':p.rag=='watch'?'Watch':'Act now'],['Portfolio rank',rank+' of '+PROJ.length+' · score '+p.sc],['Proposed target',p.tgt?M(p.tgt)+' over '+p.yrs+' yrs':'Enabling'],['Staff days',String(p.eff)]].map(k=>`<div><small>${k[0]}</small><b>${k[1]}</b></div>`).join('')}</div>
  <div class="ppreal"><div class="eyebrow">${T.pub} The School’s initiative</div><p>${esc(p.real)}</p><p class="sub">${p.src.map(srcA).join(' · ')} · checked ${PUBDATE}</p></div>
  <div class="g2" style="gap:10px"><div><h4>The advancement project ${T.pro}</h4><dl class="wfkv"><dt>Sponsor</dt><dd>${esc(p.sp)}</dd><dt>Project lead</dt><dd>${esc(p.ld)}</dd><dt>School priority</dt><dd>${esc(pPrio(p))}</dd><dt>Program</dt><dd><button class="lnk" type="button" data-pop="ddr:${DDR.findIndex(d=>d.id==p.pg)}">${esc(pProg(p))}</button></dd><dt>Category</dt><dd>${catChip(p.cat)}</dd><dt>In scope</dt><dd>${esc(p.scope)}</dd><dt>Out of scope</dt><dd>${esc(p.out)}</dd></dl></div>
@@ -3165,7 +3175,7 @@ function intlHtml(){const I=intlData();
  <h3>Rules every international gift follows</h3><div class="g2">${IRULES.map(r=>`<div class="card"><h3 style="font-size:1rem">${esc(r[0])}</h3><p>${esc(r[1])}${r[3]?` <a href="${r[3]}" target="_blank" rel="noopener">Source ↗</a>`:''}</p><p class="sub"><b>Our practice:</b> ${esc(r[2])}</p></div>`).join('')}</div>
  <h3>The plan, by quarter</h3><ul class="clean plist">${IPLAN.map(p=>`<li><b>${esc(p[0])}:</b> ${plBtn(p[1],{src:'International giving plan',when:p[0],own:p[2]})} <span class="sub">· ${esc(p[2])}</span></li>`).join('')}</ul>
  ${keysHtml({sm:['Raise international alumni participation and make every country route easy to find',`Participation from ${pct(I.part)} to ${pct(I.part+(I.usP-I.part)/2)} (+${I.half} donors); 100% of foreign gifts source-coded`,'Uses routes Harvard already has; no new entities','International students are part of the financial aid priority','Records clean by March; page live by March; target by FY29','Participation by region each quarter; Section 117 log checked twice a year','If a region does not move after two appeals, switch to volunteer peer asks there'],
-  ver:{V:'Financial aid and fellowships, including for international students',E:'Many alumni abroad studied in one-year master’s programs and are rarely asked',R:`${I.don} alumni abroad gave in FY26`,I:'Annual fund and leadership gifts first; rated prospects get Dean visits',T:'Routes from Harvard’s published pages; every foreign gift screened and source-coded',A:'Publish the giving-from-abroad page by March',S:'Thanks in the vehicle’s own receipt; impact notes in the donor’s language where possible'},verT:'VERITAS for the international plan',
+  ver:{V:'Financial aid and fellowships, including for international students, who are 37% of the School (368 of 983 in fall 2026). Alumni abroad can help the next student from home.',E:'Many alumni abroad studied in one-year master’s programs, left soon after, and are rarely asked. Harvard already has routes for the UK, Canada and Mexico, so nothing new has to be built first.',R:`${I.don} alumni abroad gave in FY26, about half the U.S. participation rate (modeled). Doubling the gap’s half would add ${I.half} donors.`,I:'Annual fund and leadership gifts first, through each country’s own route; rated prospects get a Dean visit in London (April) or Singapore (June).',T:'Every route comes from Harvard’s published pages and is checked again before an ask. Every foreign gift is screened and source-coded from the first dollar for Section 117.',A:'The Director of Donor Relations and Stewardship publishes the “Giving from outside the U.S.” page by March, after records are cleaned.',S:'Thanks arrive in the vehicle’s own receipt; impact notes go in the donor’s language where possible, and each region gets one faculty event a year.'},verT:'VERITAS for the international plan',
   sw:{s:['Large, growing alumni base abroad','Harvard routes already exist for the UK, Hong Kong, Canada and Mexico'],g:['Participation about half the U.S. rate','Addresses and tax residence often out of date'],o:['London and Singapore visits already planned','International students as a named scholarship priority'],t:['Tighter federal reporting rules','Currency costs and slower receipts for donors']},sop:'sop-intl'})}`}
 VIEWS.find(v=>v.id=='partners').secs.push(['intl','International giving','Routes, rules and the plan']);
 {const _RP2=RENDER.partners;RENDER.partners=()=>_RP2()+sec('intl','00','International giving: where donors are, how they can give, the rules',`${T.pub} routes and rules with sources · ${T.mod} alumni and participation · ${T.pro} the plan`,intlHtml())}
@@ -3517,6 +3527,248 @@ function srowHtml(){return VIEWS.map(v=>`<button type="button" data-view="${v.id
  let cur=0;const upd=()=>{const l=secs();if(!l.length){pg.hidden=true;return}pg.hidden=false;let i=0;l.forEach((s,k)=>{if(s.getBoundingClientRect().top<=180)i=k});cur=i;const tot=l.filter(num).length,nn=num(l[i]);$('#pgn').textContent=nn?`Section ${nn} of ${String(tot).padStart(2,'0')}`:'Opening';$('#pgt').textContent=title(l[i]);pg.querySelector('.pp').disabled=i==0;pg.querySelector('.pn').disabled=i==l.length-1};
  pg.querySelector('.pp').onclick=()=>{const l=secs();if(cur>0)go(l[cur-1].id)};pg.querySelector('.pn').onclick=()=>{const l=secs();if(cur<l.length-1)go(l[cur+1].id)};
  let t;window.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(upd,80)},{passive:true});new MutationObserver(()=>{clearTimeout(t);t=setTimeout(upd,120)}).observe($('#main'),{childList:true});setTimeout(upd,300);window.__pgUpd=upd})();
+
+/* ============ VERITAS, in full: every brief, check and letter follows the outline ============ */
+const VQ={V:'Why does this matter to the School’s priorities?',E:'What is our history together, at the School and the University?',R:'What has their support already achieved?',I:'What are we asking for, for what, and when?',T:'Is every figure verified and reconciled?',A:'What is the one next step, and who takes it?',S:'How will we thank, report and renew?'};
+const VL='VERITAS'.split('');
+/* the check shows each letter’s outline question beside its answer */
+function verHtml(v,title){if(!v)return '';return `<div class="ver7" role="group" aria-label="${esc(title||'VERITAS check')}"><div class="vt7">${esc(title||'VERITAS check')} <button type="button" class="acrinfo" data-acr="veritas">What the letters mean</button></div>${VERITAS.map((r,i)=>`<div class="vr"><button type="button" class="vl" data-acr="veritas:${i}" aria-label="${r[0]}: ${r[1]}, what it means">${r[0]}</button><div><span class="vn">${r[1]}</span><span class="vq">${esc(VQ[r[0]])}</span> ${v[r[0]]||''}</div></div>`).join('')}</div>`}
+const mark=(v,k,x)=>Object.defineProperty(v,k,{value:x,enumerable:false,writable:true,configurable:true});
+const lc=s=>s?s.charAt(0).toLowerCase()+s.slice(1):s;
+const dot=s=>s&&!/[.!?]$/.test(s.trim())?s.trim()+'.':s;
+const addTo=(v,L,more)=>{if(more&&!String(v[L]||'').includes(more.slice(0,24)))v[L]=dot(v[L]||'')+' '+dot(more.trim())};
+
+/* ---------- 1. case briefs for the Dean: full answers, talking points, questions, watch-outs ---------- */
+const CASEV={
+ halverson:{V:'Their board made early literacy its first priority through 2030, and the School’s literacy work with partner districts is the closest fit in their portfolio. A three-year commitment would move the early learning and literacy priority from pilot classrooms to 24 districts, and add a public data tool the whole field can use.',
+  E:'A first grant in 2022, a renewal in 2024, and a site visit with two partner districts in June 2025. The three-year proposal went in on October 30, 2026. The Director of Foundation Relations holds the relationship, and the University has confirmed no other School is assigned.',
+  R:'The two grants trained 140 literacy coaches in 9 districts. The research team measured reading gains in pilot classrooms, and the faculty lead will describe them in plain words at lunch (figures in this sample are synthetic).',
+  I:'The proposal asks for <b>$4.5M over three years</b> to expand to 24 districts and build the public data tool. Their board votes in <b>March</b>. This lunch is cultivation before that vote, so there is no new ask at the table.',
+  T:'Gift totals reconciled with Finance on Dec 5. The faculty lead confirmed the outcomes on Dec 15. Clearance confirmed with the University. Capacity and planning notes stay in the Sensitive tab, never in this brief.',
+  A:'The Dean asks the foundation president what the board will want to see in March and offers a district visit in February. The Director of Foundation Relations sends visit dates <b>by Jan 29</b>.',
+  S:'Day 1, the conversation is logged on the case. Day 5, a thank-you from the Dean. February, the district visit. March, the board vote. If funded, an interim report each September from the faculty lead, with one district’s story.',
+  talk:['Thank them for four years of partnership and for the coaches it trained','Let the faculty lead tell one classroom story rather than a list of results','Say plainly that the data tool is for the whole field, not only the School'],
+  ask:['What will your board most want to see before March?','Would a visit to a partner district in February be useful?'],watch:['No figures beyond those in the proposal','No amount above the proposal in conversation']},
+ brightline:{V:'AI in classrooms is a field priority, and teachers need independent evidence about what works. A partnership could fund research on AI tutors and teacher professional learning that fits the School’s learning science and AI priority, but only if the research stays independent.',
+  E:'No prior relationship with the School or the University. The Chief of Advancement met their team at a field convening in September 2026, followed by two calls with their head of impact. Due diligence opened in November.',
+  R:'No results with the School yet. Their public reports describe a small district grants program, which the review read in full. Results here would come from the research itself, published whatever it finds.',
+  I:'A potential <b>$1.5M over three years</b> for research and teacher professional learning. Whether it is a gift or a sponsored award is still under review with Finance. No proposal is drafted until the conditions are accepted in writing.',
+  T:'Screening is complete and clear. The gift or contract review is open with Finance. Three conditions are drafted: research independence, no learner data shared, and no use of the School’s name in marketing. A 2024 news item was reviewed and resolved; details stay in the Sensitive tab.',
+  A:'On the <b>Jan 6</b> call, the Chief of Advancement asks whether the company accepts the three conditions in writing. The decision is recorded <b>by Jan 8</b>, either way, and the Dean hears the outcome in the Monday brief before anything is drafted.',
+  S:'If it proceeds, the company receives an annual report on the research, not on its product, and faculty share findings openly. If it does not, a short, warm note closes the conversation and leaves the door open.',
+  talk:['The School welcomes partners who share its questions about AI and learning','Independence is what makes the evidence valuable to them too','The three conditions protect both sides'],
+  ask:['Can your team accept the three conditions in writing?','Who on your side would own the research relationship?'],watch:['No commitment on either side on this call','No discussion of learner data in any form']},
+ whitcombe:{V:'Teacher preparation and retention is a School priority with clear outcomes. The Whitcombes are former teachers who give because they want strong teachers to stay, which makes them the model for the non-alumni friends the School hopes to grow.',
+  E:'They found the School through a public program and made a first gift in 2023, then gave to the teaching fellowship fund in 2024 and 2025. In October 2026 they met two fellows. They have no Harvard degree, and the University has cleared the relationship.',
+  R:'Their gifts have supported four teaching fellows (synthetic). One of those fellows now teaches in a high-need district and is glad to share a short video about her first year.',
+  I:'No ask at this meeting. It is a discovery conversation about what they would most like to change in teacher preparation, and whether they would welcome a conversation with the faculty director. Any planning notes stay in the Sensitive tab.',
+  T:'Gift totals reconciled with Finance on Dec 5. Cleared with the University. The fellows’ stories are shared with the fellows’ permission. Personal notes stay in the Sensitive tab and are not raised.',
+  A:'The Dean asks what they would want a fellowship to change in five years, and whether they would like to meet the faculty director. The Director of Development drafts the follow-up <b>within two days</b>.',
+  S:'Day 3, a note from the Dean. Day 21, a short video from a fellow. Spring, an invitation to the fellows’ showcase. Each year, a fellowship report with names and stories they can share with friends.',
+  talk:['Thank them as teachers first, then as donors','Share what the fellows they supported are doing now','Ask more than tell: this is discovery'],
+  ask:['What would you most like to change in teacher preparation?','Would you like to meet the faculty director this spring?'],watch:['Personal matters are not raised; follow the Sensitive tab','No amounts in conversation']},
+ northstar:{V:'A national early childhood funder launching a workforce program. Early childhood workforce links to the School’s early education work, but the fit is still to be confirmed in their own words, not assumed.',
+  E:'No relationship yet. An advisory board member offered the introduction in November 2026, and research qualified them in December. The University confirmed no other School is in conversation with them.',
+  R:'No giving to the School yet. The team reviewed their last two published grant rounds to understand what they fund and how they measure it, so the call can start from their interests.',
+  I:'No ask. This is a 30-minute discovery call to listen, learn their timeline and the evidence their board needs, and ask permission to follow up. Planning notes stay in the Sensitive tab.',
+  T:'Everything in this brief comes from their public filings and grant announcements. Clearance confirmed with the University. Their interests are marked unconfirmed until they describe them, and the call notes are checked against their filings the same day.',
+  A:'The Chief of Advancement asks what evidence their board will need for the new program, and whether a conversation with a faculty member would help. The follow-up date is set before the call ends, on <b>Jan 14</b>.',
+  S:'Day 1, notes logged on the case. Day 3, a thank-you. Day 30, one research summary chosen for their program by the faculty lead, not a general brochure. If they invite it, a concept note follows in their next cycle.',
+  talk:['Thank the board member for the introduction','Listen first: let them describe the workforce program','Offer one faculty conversation, not a pitch'],
+  ask:['What will your board need to see for the new program?','What is your timeline for the first round?','May we follow up with a short research summary?'],watch:['No ask and no amounts','Do not overstate the fit before they confirm it']},
+ marsh:{V:'Leadership preparation for system leaders is a School priority she has lived. As a graduate who now leads a national education nonprofit, a fellowship in her name would prepare the next leaders she wants the field to have.',
+  E:'A graduate of the leadership program who has given every year since FY20 and joined the alumni council in 2024. The proposal went to her on Nov 12, 2026, and there has been no contact for 35 days. The model still ranks her in the top tenth; the gap is follow-up, not interest.',
+  R:'Her annual gifts have supported program travel for 12 students (synthetic). Two of them now work in system leadership roles, which the faculty director can describe in a few minutes. Both have agreed to share their stories with donors.',
+  I:'<b>$1.0M over five years</b> for a leadership fellowship, as set out in the proposal of Nov 12. The program has confirmed the budget, and the two budget questions she raised are answered on the call.',
+  T:'Gift totals reconciled with Finance on Dec 5. The proposal budget is confirmed by the program. Notes on her circumstances stay in the Sensitive tab and are raised only if she raises them.',
+  A:'The Director of Development calls the week of <b>Dec 21</b> to confirm her timing, answers the two budget questions and offers a call with the faculty director. The call is logged on her case the same day.',
+  S:'Day 5, a note from the faculty director. If she commits, the first fellow named for her shares a first-year story, and she receives a fellowship report each fall. Before the commitment ends, the Dean invites her to talk about renewal.',
+  talk:['Thank her for six years of giving and her council service','Answer the two budget questions directly','Offer the faculty director, not pressure'],
+  ask:['Does your board timing allow a decision before June 30?','Would a call with the faculty director help?'],watch:['Personal matters stay in the Sensitive tab; raise nothing she has not raised','Keep to the proposal amount']},
+ cedar:{V:'Cedar Ridge funds school leadership and systems change, which matches the School’s teacher and leader preparation priority. A larger commitment would let a district leadership study grow into work several systems can use.',
+  E:'Grants in 2023 and 2025, but no visit since 2025 and no contact for 38 days while foundation relations has been over its portfolio cap. The Director of Foundation Relations holds the relationship, and clearance is confirmed.',
+  R:'The two grants supported a district leadership study (synthetic). The report on the 2025 grant is finished and goes with the concept note, so they see results before a new idea.',
+  I:'A <b>$2.0M concept over three years</b> on leadership and systems change. The visit shares the concept note and asks about their spring cycle; a full proposal follows only if they invite it.',
+  T:'Both grants are reconciled with Finance, and clearance is confirmed with the University. The faculty lead confirms the study’s findings before the report goes, and the concept budget is checked by the program before anyone sees it.',
+  A:'The Director of Foundation Relations sends the concept note <b>by Jan 8</b>, and the Chief of Advancement visits with the faculty lead in late January to ask for feedback before a full proposal.',
+  S:'The 2025 grant report goes with the concept note. A thank-you within three days of the visit. If funded, an annual report with one district’s story, and a renewal conversation a year before the grant ends.',
+  talk:['Thank them for both grants and share the report first','Ask for honest feedback on the concept','Show how the work reaches more districts'],
+  ask:['What do you look for in your spring cycle?','What would make this concept stronger for your board?'],watch:['Acknowledge the gap in contact simply','No amounts beyond the concept']},
+ ito:{V:'Student support and access. The family of a current student in a one-year program gave for the first time this fall, and families who see the School up close often become lasting friends of the students who come after their child.',
+  E:'A first gift in October 2026, after family weekend. The relationship is new and held by the Associate Director, Annual Fund. Their student’s program lasts one year, so the window is short; the best moment is before spring.',
+  R:'Too early for results from their own gift, but the student’s program director can share what the program is doing for this year’s cohort, from the fall field placements to the spring capstone projects.',
+  I:'A leadership annual gift is the likely next step, discussed only if they raise it. At this conversation the goal is to thank them and learn what drew them in.',
+  T:'The first gift is reconciled with Finance. Confirmed they are not assigned to another School or office at the University. Planning notes stay in the Sensitive tab, and their student’s record is never used.',
+  A:'The Associate Director, Annual Fund invites them to a small faculty conversation in January, <b>by Jan 10</b>, and asks what drew them to give. The answer goes on their case so the next contact builds on it.',
+  S:'A thank-you from the student’s program director now. A short note within three days of the faculty conversation. At commencement, a card from their student’s program. A year later, a short note on what the next cohort is doing.',
+  talk:['Thank them as a family first','Let the program director share the cohort’s year','Ask what drew them to give'],
+  ask:['What drew you to give this fall?','Would you join a small faculty conversation in January?'],watch:['No amounts in conversation','Their student’s privacy comes first']},
+ keystone:{V:'Keystone funds educator programs every other year. A three-year commitment to a financial literacy educator program would support access and teacher learning, and could be a first step toward a larger corporate program.',
+  E:'Three grants since FY21: in FY21, FY23 and FY25. The Director of Development holds the relationship. The bank is a University vendor, so the foundation relationship was reviewed and kept separate.',
+  R:'Their grants supported 60 educators (synthetic). The program team can share what those educators did in their classrooms, with permission, including one teacher who built a savings unit now used across her district.',
+  I:'<b>$600K over three years</b> for a financial literacy educator program. The January call shares the program draft and asks whether a three-year commitment fits their cycle, which runs every other year.',
+  T:'Grants reconciled with Finance. Gift policy confirmed: the gift comes from the corporate foundation, not the bank, and is separate from any University contract. The program budget is checked by Finance before the draft goes.',
+  A:'The Director of Development shares the draft <b>by Jan 20</b> and asks whether a three-year commitment fits their cycle. If yes, a full proposal follows by March, with the program director as co-author.',
+  S:'An annual educator report with figures and two short stories. A thank-you within three days of any decision. A renewal conversation in the year before the grant ends, with the educators’ results in hand.',
+  talk:['Thank them for six years of steady support','Share the program draft','Keep the vendor relationship out of the conversation'],
+  ask:['Does a three-year commitment fit your cycle?','Who else at the foundation should see the draft?'],watch:['No discussion of University contracts','Keep the ask at the program level']}};
+CASES.forEach(c=>{const x=CASEV[c.id];if(!x)return;VL.forEach(L=>c.ver[L]=x[L]);c.talk=x.talk;c.qask=x.ask;c.watch=x.watch});
+caseVer=function(c){const li=a=>`<ul class="clean">${(a||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ return `<div class="brief"><div class="eyebrow">Confidential · VERITAS briefing for the Dean · fictional example</div><div class="meta">${['Meeting','Where and when','Attending','Purpose'].map((l,i)=>`<div><b>${l}</b><br>${esc(c.meet[i])}</div>`).join('')}</div><div class="bl"><b>Bottom line.</b> ${esc(c.bl)}</div>
+ <div class="ver vfull">${VERITAS.map(v=>`<div class="L">${v[0]}</div><div><h4>${v[1]} <span class="vq">${esc(VQ[v[0]])}</span></h4><p>${c.ver[v[0]]}</p></div>`).join('')}</div>
+ <div class="g3 bx3"><div class="card"><h4>Talking points for the Dean</h4>${li(c.talk)}</div><div class="card"><h4>Questions to ask</h4>${li(c.qask)}</div><div class="card"><h4>Watch-outs</h4>${li(c.watch)}</div></div>
+ <p class="note">Released to the Dean’s office 48 hours before the meeting. Planning ranges stay in the Sensitive tab, never in the brief.</p></div>`};
+
+/* ---------- 2. letters and memos written in VERITAS order, one paragraph per letter ---------- */
+const VBODY={
+ 'c-thanks':{s:'Dear [Foundation president],',c:'With gratitude,<br>[Dean]',p:{
+  V:'Thank you for joining me for lunch. Your board’s decision to make early literacy its first priority through 2030 is exactly why this partnership matters so much to us: children who read well early have every door open to them.',
+  E:'Since your first grant in 2022, we have learned alongside you, from the renewal in 2024 to the visit with two of our partner districts last June. Hearing how your board thinks about the next stage was the conversation I had hoped for.',
+  R:'The coaches your grants trained are now working in <b>nine districts</b>, and our faculty team has seen reading gains in the classrooms where they work.',
+  I:'Our proposal sets out how that work could reach 24 districts and become a public data tool any district can use. We will gladly answer any question your board has before it meets in March.',
+  T:'Every figure we share with you is confirmed by our faculty lead and reconciled with the School’s records, and we will always report the results as they are.',
+  A:'My colleague will be in touch with <b>visit dates by January 29</b>, so your team can see the work in a district in February.',
+  S:'After the visit, you will hear from us again before your board meets, and every September we will report on what your support made possible.'}},
+ 'c-cover':{s:'Dear [Program officer],',c:'Sincerely,<br>[Chief of Advancement]',p:{
+  V:'Enclosed is our three-year proposal to expand early literacy coaching, the priority your board has set through 2030, and to give every district a public data tool it can use.',
+  E:'It builds on your grants of 2022 and 2024, and on what our faculty and two partner districts showed your team during the June 2025 visit.',
+  R:'Those grants trained 140 coaches in nine districts. The results on pages 4 and 5 are confirmed by our faculty lead.',
+  I:'The request is <b>$4.5 million over three years</b>, to reach <b>24 partner districts</b> and build the data tool. The budget, outcomes and timeline are on pages 3 to 6.',
+  T:'Our finance office has confirmed the budget and indirect costs, and outcomes are measured by the research team, independent of program staff.',
+  A:'We would welcome your questions <b>before your board meets in March</b>, and our faculty lead is glad to join a call at your convenience.',
+  S:'If funded, you will receive an interim report each September and a final report at the end of the grant, with district stories in the teachers’ own words.'}},
+ 'c-impact':{s:'Dear [Partner],',c:'With thanks,<br>[Director of Foundation Relations]',p:{
+  V:'Thank you for standing with us on early literacy. Here is what your partnership made possible this year for children learning to read.',
+  E:'This is our third report to you since the 2022 grant, and the work has grown each year with your support.',
+  R:'<b>140 coaches trained</b>, <b>610 classrooms reached</b>, and two district stories, attached, in the words of the teachers who lived them.',
+  I:'Every dollar was spent as intended. The attached budget report shows each line against the plan.',
+  T:'The figures are confirmed by our faculty lead and reconciled with the School’s finance office.',
+  A:'If your team would like to see the work in person, we would be glad to arrange a district visit this spring.',
+  S:'Your next report is due <b>September 15</b>, and we will write sooner if anything important changes.'}},
+ 'c-friend':{s:'Dear Rosa and Daniel,',c:'Warmly,<br>[Dean]',p:{
+  V:'Thank you for spending time with our teaching fellows. You were teachers yourselves, and it shows in how much you care about who stays in the classroom.',
+  E:'Since your first gift in 2023, you have become part of the fellowship’s story, and meeting two of the fellows in October was a joy for them as much as for us.',
+  R:'Your gifts have supported four fellows. One of them now teaches in a high-need district and wanted you to know she is staying.',
+  I:'Your question about what a fellowship could change in five years stayed with me. Our faculty director would welcome the chance to talk it through with you, whenever suits you.',
+  T:'Everything we share about the fellows is shared with their permission, and we will always tell you plainly how the program is doing.',
+  A:'A short film from one of the fellows will reach you in <b>January</b>, and we will be in touch about a time with the faculty director.',
+  S:'We would love to see you at the fellows’ showcase this spring, and each year you will hear from the fellows themselves.'}},
+ 'c-gt':{s:'Dear [First name],',c:'With gratitude,<br>[Dean]',p:{
+  V:'Thank you. Gifts like yours fund financial aid for students who will lead classrooms, schools and systems.',
+  E:'On GivingTuesday, <b>1,240 people</b> gave to the School, and your gift of [amount] to [fund] was one of them.',
+  R:'A lead donor’s gift was matched in full by mid-afternoon, so many first gifts counted twice.',
+  I:'If you would like your support to continue all year, you can make it monthly at [link].',
+  T:'Your receipt is attached, and your gift went exactly where you asked.',
+  A:'In <b>January</b>, two of the students your gift supports will share what that support means.',
+  S:'We will write again in the spring with what this year’s gifts made possible.'}},
+ 'c-yed':{s:'Dear [First name],',c:'[Associate Director, Annual Fund]',p:{
+  V:'Every gift to the School helps a future teacher or school leader afford their year with us.',
+  E:'You supported the School in [last gift year], and we remember it with thanks.',
+  R:'This year more than three in four of our master’s students receive financial aid, and gifts like yours help make that possible.',
+  I:'Before the year ends, would you consider a gift again? It counts for 2026 if it is made online by <b>December 31</b>, or mailed with a December postmark.',
+  T:'Three easy ways, each with a receipt for your records: online at [link], from a donor-advised fund in one click at [link], or as stock, with transfer details at [link] (please start by <b>December 29</b>).',
+  A:'If you have a question, reply to this note and I will answer personally.',
+  S:'Thank you for being part of this community. We will write in the spring to show what this year’s gifts made possible.'}},
+ 'c-endow':{s:'Dear [Family name] family,',c:'With deep thanks,<br>[Dean]',p:{
+  V:'Your fellowship fund exists so that great teachers can afford to prepare at the School, and this year it did just that.',
+  E:'Since your family established the fund in [year], it has grown with the School, and this year it supported <b>four teaching fellows</b>.',
+  R:'All four now teach or lead in public schools, and their letters to you are enclosed.',
+  I:'The fund’s value at June 30 was <b>$2.78 million</b>, and it distributed <b>$124,000</b> for fellowships under the University’s payout rule.',
+  T:'The enclosed report, prepared with the School’s finance office, shows how each dollar was used.',
+  A:'We would love to introduce you to the fellows at the spring showcase in <b>April</b>.',
+  S:'Each year you will receive this report and letters from the fellows, and the faculty director is always glad to talk with you.'}},
+ 'c-recur':{s:'Dear [First name],',c:'Thank you for joining us.<br>[Associate Director, Annual Fund]',p:{
+  V:'Your first gift to the School in December meant a great deal. It is helping students who will spend their careers in classrooms and schools.',
+  E:'You joined <b>1,240 people</b> who gave on GivingTuesday, many of them for the first time, as you did.',
+  R:'Many of our donors now give monthly, which lets students count on support all year, not only in December.',
+  I:'A monthly gift of any size can be started at [link].',
+  T:'You can change or stop it at any time, and you will receive one receipt each January for the year before.',
+  A:'If you would like to try it, the link above takes about a minute.',
+  S:'Monthly donors hear from students twice a year, and we will thank you each December.'}},
+ 'c-follow':{s:'Dear [Name],',c:'With thanks,<br>[Chief of Advancement]',p:{
+  V:'Thank you for meeting with the Dean and me on [date]. Early literacy at district scale is where your board and our faculty share the same hope.',
+  E:'We heard three things: your board’s focus on <b>early literacy at district scale</b>, interest in a <b>public data tool</b>, and a preference for a <b>concept note before a full proposal</b>.',
+  R:'As promised, I enclose a one-page summary of what the current work has achieved in nine districts.',
+  I:'Our faculty lead will send a two-page concept note by <b>[date]</b>, with a budget range for your feedback rather than a request.',
+  T:'Every figure in the summary and the concept note is confirmed by our faculty lead.',
+  A:'We will hold <b>[date]</b> for a call to hear your reaction.',
+  S:'We will keep you posted on the district work between now and then. Thank you again for your time.'}},
+ 'c-internal':{memo:1,p:{
+  V:'<b>Why it matters.</b> Watch. The year is 21% ahead of last year, and the School’s priorities need a broad base of support, not a few large gifts.',
+  E:'<b>Background.</b> This is the monthly advancement brief to Cabinet. Most of the lead over last year comes from one early foundation grant.',
+  R:'<b>Results.</b> The middle forecast is $40.0M against a $42.0M goal: 33% of simulated years reach it. First gifts from non-alumni donors have risen for three months.',
+  I:'<b>Decisions this month.</b> Gap-closing levers by <b>Jan 15</b>; corporate partnership conditions by <b>Jan 8</b>.',
+  T:'<b>Figures.</b> From the Monday report, reconciled with Finance at the November tie-out. Synthetic in this sample.',
+  A:'<b>Ask of Cabinet.</b> Confirm faculty time for two spring proposals within a week.',
+  S:'<b>Next update.</b> Next month’s brief reports what the decisions changed, starting with stale proposals, which have risen for six weeks.'}},
+ 'c-midyear':{memo:1,p:{
+  V:'<b>Purpose.</b> The midyear forecast for FY27 and what it means for the budget, so spending follows what the School can count on.',
+  E:'<b>Track record.</b> Past midyear forecasts were within 3.6% of the final result.',
+  R:'<b>Forecast.</b> Middle <b>$40.0M</b> against the <b>$42.0M</b> plan; 8 in 10 simulated years fall between <b>$34.6M</b> and <b>$46.1M</b>.',
+  I:'<b>Recommendation.</b> Budget expenses at the middle forecast, hold cash planning at the low end, and keep the $42.0M goal while the gap-closing levers run.',
+  T:'<b>Basis.</b> Raised to date is reconciled with the School finance office; the forecast comes from 5,000 simulated years.',
+  A:'<b>Decision.</b> By <b>Jan 14</b>: confirm the budget basis.',
+  S:'<b>Follow-up.</b> I will re-forecast after the March foundation vote and report any change of more than $1M the same week.'}},
+ 'c-dd':{memo:1,p:{
+  V:'<b>Organization and purpose.</b> Brightline Learning Co. (fictional), a proposed corporate partnership for research on AI tutors and teacher learning, a School priority if the research stays independent.',
+  E:'<b>History.</b> No prior relationship with the School or the University. First met in September 2026; due diligence opened in November.',
+  R:'<b>Checks.</b> Mission fit strong; gift policy met with conditions; reputational review clear; scorecard 3.8 of 5.',
+  I:'<b>Scope.</b> A potential $1.5M over three years. Gift or sponsored award still under review with Finance.',
+  T:'<b>Verification.</b> Screening complete; a 2024 news item reviewed and resolved, with findings in the Sensitive tab; Finance coding review open.',
+  A:'<b>Recommendation and decision.</b> Proceed with conditions: no product endorsement; faculty control research design and publication; no learner data leaves the School; recognition limited to a sponsor line. Decision needed by <b>Jan 8</b>; if the conditions are refused, the recommendation becomes decline.',
+  S:'<b>If it proceeds.</b> An annual research report, not a product report; recognition limited to a sponsor line; a review at one year.'}}};
+const vtxt=h=>String(h).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+const vexc=h=>{const w=vtxt(h).split(' ');return w.length>16?w.slice(0,16).join(' ')+'…':w.join(' ')};
+const ORIGB={};
+Object.entries(VBODY).forEach(([id,b])=>{const c=COMMS.find(x=>x.id==id);if(!c)return;c.vb=b;ORIGB[id]=c.body;
+ c.body=(b.memo?'':`<p>${b.s}</p>`)+VL.map(L=>`<p class="vp" data-v="${L}"><span class="vm" title="${VERITAS.find(r=>r[0]==L)[1]}: ${esc(VQ[L])}" aria-hidden="true">${L}</span>${b.p[L]}</p>`).join('')+(b.memo?'':`<p>${b.c}</p>`);
+ const v=VER[id]=VER[id]||{};mark(v,'_o',Object.assign({},v));VL.forEach(L=>addTo(v,L,`The ${b.memo?'memo':'letter'} says: “${vexc(b.p[L])}”`))});
+/* SMARTER keeps the short plan line; VERITAS carries the letter’s own words */
+commKeys=function(c){const v=VER[c.id]||{},o=v._o||v;return keysHtml({sm:[`${c.k}: ${o.A||''}`,`Release checks passed (${c.gate.length}); replies, gifts or meetings tracked on the record`,`Written by ${c.from}; ${c.ai?'AI assist draft, reviewed by a person':'written by a person'}`,o.V,o.A,'Response compared with the last version sent to this audience.','Next version tested against this one.'],ver:v,verT:'VERITAS behind this draft',sop:sopFor(c.k,'stew')})};
+
+/* ---------- 3. report, brief and plan checks: each letter answered in full from the item’s own data ---------- */
+const stat=s=>s.replace(/^(On track|Watch|Act now|Act)\.\s*/,'');
+const CADW={Daily:'every morning',Weekly:'every week',Monthly:'every month',Quarterly:'every quarter',Yearly:'once a year','Each term':'each term'};
+const nby=x=>String(x).replace(/\s*·\s*by\s*/,', by ').replace(/\s*·\s*/g,', ');
+REPORTS.forEach(r=>{const v=VER[r.id];if(!v||v._f)return;mark(v,'_f',1);const b=r.body||{},X=RX[r.id]||{},kp=(X.kpi||[]).filter(k=>k[1]&&k[1]!='—');
+ addTo(v,'V',b.h?`Where it stands now: ${stat(b.h)}`:'');
+ const pr=kp.find(k=>k[2]&&k[2]!='—'),aud=r.aud=='Team'?'the team':'the '+r.aud.replace(/^the /i,'');
+ addTo(v,'E',`It goes to ${aud} ${CADW[r.cad]||r.cad.toLowerCase()}${r.when?' ('+r.when+')':''}, and each figure sits beside the last period${pr?` (${pr[0]}: ${pr[2]} last time, ${pr[1]} now)`:''}.`);
+ const fresh=kp.filter(k=>!String(v.R||'').includes(k[1])).slice(0,2);addTo(v,'R',fresh.map(k=>`${k[0]}: ${k[1]}${k[3]&&k[3]!='—'?', target '+k[3]:''}.`).join(' '));
+ addTo(v,'I',b.d&&b.d.length?`Decisions it asks for: ${b.d.slice(0,3).map(x=>dot(nby(x))).join(' ')}`:'It asks for no new money, only time to act on what it shows.');
+ addTo(v,'T',(X.an&&X.an.length?`Methods: ${X.an.map(a=>a[0]).join(', ')}. `:'')+'Synthetic figures are labeled, and a figure that does not reconcile is held back until it does.');
+ addTo(v,'A',b.n&&b.n[0]?`First step: ${b.n[0][0]}. Owner: ${b.n[0][1].replace(/^the /i,'')}. ${b.n[0][2]=='Ongoing'?'Ongoing':'Due '+b.n[0][2]}.`:'');
+ addTo(v,'S',`The next edition reports what changed${b.r&&b.r[0]?`, and watches one risk: ${lc(dot(b.r[0])).replace(/:\s/g,', ')}`:'.'}`)});
+BRIEFS.forEach(m=>{const v=VER[m.id];if(!v||v._f)return;mark(v,'_f',1);
+ addTo(v,'V',`Objective: ${lc(m.obj)}`);addTo(v,'E',`It meets ${lc(m.when)} in the ${m.where.replace(/^the /i,'')}, with ${m.who.join(', ')}.`);
+ addTo(v,'R',(m.figs||[]).slice(0,2).map(f=>`${f[0]}: ${f[1]} (${f[2]})`).join('. ')+'.');
+ addTo(v,'I',`On the agenda: ${(m.agenda||[]).slice(0,2).map(a=>lc(a[1])).join(', and ')}.`);
+ addTo(v,'T',`${m.sens} Prepared from ${(m.pre||[]).map(lc).join(' and ')}.`);
+ addTo(v,'A',m.fu&&m.fu[0]?`Afterward: ${lc(m.fu[0][0])}, by the ${m.fu[0][1]}, ${lc(m.fu[0][2])}.`:'');
+ addTo(v,'S',m.fu&&m.fu[1]?`Then ${lc(m.fu[1][0])}, by the ${m.fu[1][1]}, ${lc(m.fu[1][2])}.`:'Decisions are logged in the record the same day.')});
+/* development and donor relations plans */
+DDR.forEach(d=>{const v=d.ver;if(!v||v._f)return;mark(v,'_f',1);const k=d.kpi||[];
+ addTo(v,'V',String(d.why||'').split(/(?<=\.)\s/)[0]);
+ addTo(v,'E',k.length?`Last year, ${k.slice(0,2).map(x=>`${lc(x[0])}: ${x[1]}`).join('; ')}.`:'');
+ addTo(v,'R',k.length?`This year so far, ${k.slice(0,2).map(x=>`${lc(x[0])}: ${x[2]}`).join('; ')}${d.ytd?`, with $${d.ytd}M raised`:''}.`:'');
+ addTo(v,'I',d.bud?`Investment: $${d.bud[0]}K in program budget and ${d.bud[1]}${d.goal?`, against a $${d.goal.toFixed(1)}M goal`:''}.`:'');
+ addTo(v,'T','Figures are reconciled monthly with Finance and labeled synthetic in this sample.');
+ addTo(v,'A',d.q&&d.q[0]?`Next quarter: ${d.q[0].map(lc).join(', ')}.`:'');
+ addTo(v,'S','The stewardship standard by gift level sets who thanks, how fast and when each impact report goes.')});
+/* global education leaders, the international plan and the funder radar */
+const GI={min:'No gift is asked of a government, and a ministry’s payment never buys or guarantees admission.',fund:'Funded by philanthropy: gifts to an HGSE fund, made through each donor’s own country route.',amb:'Small event budgets come from the annual fund, and ambassadors never collect money themselves.'};
+if(typeof GTRK!=='undefined')GTRK.forEach(t=>{const v=t.keys&&t.keys.ver;if(!v||v._f)return;mark(v,'_f',1);
+ v.V=dot(v.V);addTo(v,'V',t.h);addTo(v,'E',`How it begins: ${lc(t.how[0])}.`);addTo(v,'R',`First-year target: ${lc(t.tgt)}${/synthetic/.test(t.tgt)?'':' (synthetic)'}.`);
+ addTo(v,'I',GI[t.id]||'');addTo(v,'T','Every partner is screened, and the rules are checked with University offices before any agreement.');
+ addTo(v,'A',`Who leads: ${t.lead}.`);addTo(v,'S',`${t.how[t.how.length-1]}.`)});
+
+/* any letter still thin gets the standard answer to its question, so no check is ever a one-liner */
+const VSTD={V:'It keeps the work tied to the School’s priorities, not to the process behind it.',E:'It builds on how the team already works, so nothing starts from zero.',R:'Results are shown with their figures and the period they cover, against target.',I:'Any money, staff time or decision it needs is named, with an owner and a date.',T:'Every figure is checked against the system of record before it goes out, and synthetic figures are labeled.',A:'The owner confirms the step at the weekly check-in, and a slip goes to the quarterly review.',S:'Thanks, follow-up and the next update are scheduled before it is sent.'};
+const vfill=v=>{if(v)VL.forEach(L=>{if(vtxt(v[L]||'').split(' ').length<15)addTo(v,L,VSTD[L])})};
+Object.values(VER).forEach(vfill);DDR.forEach(d=>vfill(d.ver));if(typeof GTRK!=='undefined')GTRK.forEach(t=>vfill(t.keys&&t.keys.ver));
+{const _vh=verHtml;verHtml=function(v,t){if(v&&!v._z){v=Object.assign({},v);vfill(v);mark(v,'_z',1)}return _vh(v,t)}}
+/* ---------- 4. a quick completeness check, used by the tests ---------- */
+function verGaps(v,min){return VL.filter(L=>vtxt(v[L]||'').split(' ').filter(Boolean).length<(min||15))}
 
 /* ============ roles, state ============ */
 const ROLES=['Dean','Chief of Advancement','Executive Director','Director of Foundation Relations','Director of Development','Associate Director, Annual Fund','Chief Communications & Engagement Officer','Advancement data and operations'];

@@ -526,15 +526,15 @@ a.arch-node:hover{box-shadow:var(--shadow-sm);transform:translateY(-2px);color:v
 .chapter-links a{font:650 11px/1.2 var(--ui);color:var(--blue-d);background:var(--paper-2);border:1px solid var(--line);border-radius:6px;padding:5px 8px;text-decoration:none;text-align:center}
 .chapter-links a:hover{border-color:var(--crimson-m);background:#fff;color:var(--crimson-d)}
 @media (max-width:520px){.chapter-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.beacon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.beacon{
+.pillar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pillar{
   border:1px solid var(--line);border-radius:11px;background:#fff;padding:13px 14px;
   border-left:4px solid var(--bc,var(--crimson));box-shadow:var(--shadow-xs);
 }
-.beacon h3{font-size:13.5px;font-family:var(--ui);font-weight:750;letter-spacing:-.005em;margin:0 0 5px;display:flex;gap:7px;align-items:flex-start;line-height:1.3}
-.beacon h3 i{font-style:normal;font:700 12px/1 var(--serif);width:20px;height:20px;border-radius:5px;background:var(--bc);color:#fff;display:grid;place-items:center;flex:none;margin-top:1px}
-.beacon p{font-size:11.5px;line-height:1.45;color:var(--muted);margin:0 0 7px}
-.beacon small{font:700 10.5px/1.3 var(--ui);color:var(--blue-d);letter-spacing:.02em}
+.pillar h3{font-size:13.5px;font-family:var(--ui);font-weight:750;letter-spacing:-.005em;margin:0 0 5px;display:flex;gap:7px;align-items:flex-start;line-height:1.3}
+.pillar h3 i{font-style:normal;font:700 12px/1 var(--serif);width:20px;height:20px;border-radius:5px;background:var(--bc);color:#fff;display:grid;place-items:center;flex:none;margin-top:1px}
+.pillar p{font-size:11.5px;line-height:1.45;color:var(--muted);margin:0 0 7px}
+.pillar small{font:700 10.5px/1.3 var(--ui);color:var(--blue-d);letter-spacing:.02em}
 .smarter-ring{width:100%;margin:0 auto;max-width:440px;display:flex;align-items:center;justify-content:center}
 .dtable-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:#fff}
 .dtable{width:100%;border-collapse:collapse;font-size:12.5px;min-width:560px}
@@ -623,7 +623,7 @@ a.arch-node:hover{box-shadow:var(--shadow-sm);transform:translateY(-2px);color:v
   .idcard-foot{grid-column:1 / -1}
   .part-head{grid-template-columns:1fr;gap:8px;align-items:start}
   .part-dek{max-width:none}
-  .dual,.caps,.beacon-grid,.record-grid,.budget-grid,.viz-grid{grid-template-columns:1fr}
+  .dual,.caps,.pillar-grid,.record-grid,.budget-grid,.viz-grid{grid-template-columns:1fr}
   .roles .role{grid-template-columns:110px minmax(0,1fr) auto}
   .prog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .metrics-row{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -664,7 +664,7 @@ a.arch-node:hover{box-shadow:var(--shadow-sm);transform:translateY(-2px);color:v
   .dlg-mix{grid-template-columns:1fr;gap:14px}
   .dlg-mix-fig{max-width:220px;margin:0 auto}
   .cred-grid,.demos,.layer-out{grid-template-columns:1fr}
-  .beacon-grid{grid-template-columns:1fr}
+  .pillar-grid{grid-template-columns:1fr}
   .prog-grid{grid-template-columns:1fr}
   .arch-programs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .arch-platforms{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -705,10 +705,10 @@ a.arch-node:hover{box-shadow:var(--shadow-sm);transform:translateY(-2px);color:v
   .brand-mark{box-shadow:none}
   main{padding:0}
   .shell,.footer{width:auto;margin:0}
-  .card,.hero,.viz,.ach,.cap,.prog,.demo,.beacon,.metric,.figure,.node,.hub,.layer,.cred,.edu,.dtable-wrap,.details,.idcard{
+  .card,.hero,.viz,.ach,.cap,.prog,.demo,.pillar,.metric,.figure,.node,.hub,.layer,.cred,.edu,.dtable-wrap,.details,.idcard{
     box-shadow:none!important;
   }
-  .viz,.ach,.cap,.prog,.demo,.beacon,.metric,.figure,.node,.hub,.layer,.cred,.edu,.dtable-wrap,.idcard{break-inside:avoid}
+  .viz,.ach,.cap,.prog,.demo,.pillar,.metric,.figure,.node,.hub,.layer,.cred,.edu,.dtable-wrap,.idcard{break-inside:avoid}
   .print-adv{display:block;margin-top:10px}
   .print-adv h4{font-size:10pt;margin:0 0 3px}
   .print-adv p{font-size:9pt;color:#333;margin:0}
@@ -722,14 +722,14 @@ a.arch-node:hover{box-shadow:var(--shadow-sm);transform:translateY(-2px);color:v
   .part > .card{padding:0}
   .card{border:0;border-radius:0}
   .part-head{margin-bottom:12px;padding-bottom:8px}
-  .viz-grid,.dual,.caps,.beacon-grid,.prog-grid,.demos,.cred-grid,.edu-grid,.metrics-row,.budget-grid{
+  .viz-grid,.dual,.caps,.pillar-grid,.prog-grid,.demos,.cred-grid,.edu-grid,.metrics-row,.budget-grid{
     grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px
   }
   .arch{display:block}
   .arch-links{display:none}
   .arch-hub{margin:8px 0;background:#fff!important;color:#000!important;border:1px solid #999;box-shadow:none}
   .arch-hub small,.arch-hub .hub-meta{color:#333!important}
-  .arch-node,.prog,.demo,.beacon,.cap,.ach,.metric,.figure{break-inside:avoid}
+  .arch-node,.prog,.demo,.pillar,.cap,.ach,.metric,.figure{break-inside:avoid}
   .chart-tip{display:none}
   .net-links path{opacity:.5}
   a{color:#111!important;text-decoration:none}
@@ -1373,7 +1373,7 @@ body::before{display:none}body{padding-bottom:0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{html{scroll-behavior:auto}.topbar,.hero-actions,.cp-card-actions,.cp-value .btn,#cp-sample-dialog{display:none!important}.hero{padding-top:0}.cp-fit-grid{grid-template-columns:1fr 1fr}.cp-fit-card,.cp-pipeline,.cp-campaign,.cp-mission,.cp-kpi-grid,.cp-goal-head{break-inside:avoid}.cp-fit-card{padding:14px}.cp-fit-card h3{font-size:19px}.cp-fit-card p{font-size:12px}.cp-pipeline-grid,.cp-kpi-grid,.kx-grid{grid-template-columns:repeat(4,1fr)}.cp-mission{grid-template-columns:1.2fr 1fr}.card{box-shadow:none!important}.cp-value{display:block}.cp-caption{font-size:11px!important}.cp-evidence-note{font-size:12px}.cp-amdg button,.cp-pipeline-grid button,.cp-kpi-grid button{color:#222;break-inside:avoid}body:has(dialog[open]){overflow:visible}}
 </style>
-<style id="hio-career-add">
+<style id="career-add">
 .auto-top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
 .auto-stat{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper-2,#f7f9fa)}
 .auto-stat b{display:block;font:700 21px var(--serif);color:#2f6b58}
