@@ -28,6 +28,16 @@ The top menu follows the posting’s five responsibility areas: Institutional an
 
 5,000 simulated years, run in the page. Each year draws one shared economic factor, one effect per funder (7 funders hold two large proposals each), a decision month for each proposal with possible slips past June 30, the unsigned corporate yes at 30% until a term sheet is signed, and each lever from its own range. With no new action, 33% of years reach the $42M goal, the diversified share is 41% in the middle year, and 24% of years reach the 44% diversification goal. With the recommended levers, 61% reach $42M (more likely than not, but still an uncertain outcome) and 46% reach 44% diversified. Without the corporate term sheet, the recommended plan falls to 55%. The corporate downside plan gets back to 60% within the budget and staff days by deferring the catalytic facility and adding volunteer peer asks; keeping the facility instead gives 58% and needs 136 of 130 staff days. The Dean chooses.
 
+## Review 4 changes (version 1.2, December 20, 2026)
+
+- **One basis for every odds figure.** A table (Model notes, and a link in the opening) lists every odds figure with its cost and staff days: baseline 33%, recommended package 61% (121 of 130 days), corporate downside = decision case B 60%, decision case A 58% (136 days), capacity constrained 52% (46 of 50 days).
+- **One numbering.** Menu items carry their section numbers and follow page order; the group bands and the sticky group menu show section ranges (01–07, 08–09 …) instead of a second 1-to-5 count.
+- **Labels explained where they appear.** Hover over, tap or tab to any Published, Model, Synthetic or Proposed label to see what it means.
+- **Words that no longer collide.** “Scenario” is gone: lever packages, decision cases, judgment calls 1 to 3, and simulated years. Package kickers say what they assume.
+- **Posting map** can be filtered by area and searched.
+- **Sources clarified.** The 2026 tax rules are worded as CASE states them; the $684M current-use figure is labeled University-wide, not HGSE.
+- **Also:** missing-data behavior and the version history open from Model notes; “What I would test next” has an owner and a review date.
+
 ## VERITAS briefs and letters
 
 Every VERITAS check answers its letter’s own question, shown in italics under the letter: **V**ision (why it matters to the School’s priorities), **E**ngagement history, **R**esults so far, **I**nvestment (what we ask, for what, and when), **T**ruth (is every figure verified and reconciled), **A**dvancement (the one next step and who takes it) and **S**tewardship (how we thank, report and renew).
