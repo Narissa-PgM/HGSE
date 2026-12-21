@@ -36,6 +36,14 @@ The top menu follows the posting’s five responsibility areas: Institutional an
 - **Words that no longer collide.** “Scenario” is gone: lever packages, decision cases, judgment calls 1 to 3, and simulated years. Package kickers say what they assume.
 - **Posting map** can be filtered by area and searched.
 - **Sources clarified.** The 2026 tax rules are worded as CASE states them; the $684M current-use figure is labeled University-wide, not HGSE.
+- **Routes and links.** The opening and the five-minute review link to the ask; week one points back to the three 90-day promises; the team and donor questions say how they relate to the Dean’s five; the floating pager carries an email button; the footer shows the page version.
+- **Section numbers for every view.** Menu numbers come from one map built from the navigation configuration (the same rule the page uses), so items for other views are numbered too and listed in page order.
+- **One staff-day budget.** Levers (121 of 130 days) and active projects (215 of 220) are shown as one budget for January to June 2027: 336 of 350 days. Shared staff, counting once, and what happens if a seat stays open are stated.
+- **Milestones** are marked as an advancement deliverable or a dependency owned elsewhere.
+- **International tuition** is labeled illustrative gross exposure, not an expected revenue loss.
+- **Wording.** “One simulated data quality exception”; the posting map counts the 36 sample reports.
+- **Three odds tests, labeled.** Reaching $42M, reaching the 44% diversified share on its own (24% with no levers, 46% with them), and reaching both in the same year (29% with the levers) are named separately wherever they appear and as three columns in the one-basis table.
+- **The 55% figure** (recommended package with no term sheet and no changes) is in the one-basis table and explained where it appears.
 - **Also:** missing-data behavior and the version history open from Model notes; “What I would test next” has an owner and a review date.
 
 ## VERITAS briefs and letters
