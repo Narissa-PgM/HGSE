@@ -41,7 +41,7 @@ The top menu follows the posting’s five responsibility areas: Institutional an
 - **One staff-day budget.** Levers (121 of 130 days) and active projects (215 of 220) are shown as one budget for January to June 2027: 336 of 350 days. Shared staff, counting once, and what happens if a seat stays open are stated.
 - **Milestones** are marked as an advancement deliverable or a dependency owned elsewhere.
 - **International tuition** is labeled illustrative gross exposure, not an expected revenue loss.
-- **Wording.** “One simulated data quality exception”; the posting map counts the 36 sample reports.
+- **Wording.** “One simulated data quality exception”; the posting map counts the 36 sample reports and 19 letters and briefs when it renders, so new reports are counted automatically. The staff-day budget states that 96% of the room for new work is committed.
 - **Three odds tests, labeled.** Reaching $42M, reaching the 44% diversified share on its own (24% with no levers, 46% with them), and reaching both in the same year (29% with the levers) are named separately wherever they appear and as three columns in the one-basis table.
 - **The 55% figure** (recommended package with no term sheet and no changes) is in the one-basis table and explained where it appears.
 - **Also:** missing-data behavior and the version history open from Model notes; “What I would test next” has an owner and a review date.
